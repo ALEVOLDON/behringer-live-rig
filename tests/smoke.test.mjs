@@ -195,3 +195,9 @@ test('mobile vertical routing tree and touch-action guards exist', () => {
   assert.match(stylesCss, /touch-action:\s*pan-x pan-y/);
   assert.match(stylesCss, /overscroll-behavior-x:\s*contain/);
 });
+
+test('About section links to GitHub repository and disclaimer', () => {
+  assert.match(indexHtml, /id="about"/);
+  assert.match(indexHtml, /href="https:\/\/github\.com\/ALEVOLDON\/behringer-live-rig"/);
+  assert.match(indexHtml, /data-i18n="aboutDisclaimer"/);
+});

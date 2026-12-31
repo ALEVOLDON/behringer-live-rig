@@ -40,6 +40,7 @@ Built with **zero frameworks and zero build steps**: pure HTML5, CSS3, vanilla E
 - **16-Step Live Groove Preview (`#groove`):** Built-in Web Audio API sketch (Play/Stop, BPM `118–142`, resonant acid cutoff sweep, per-track mute, editable step buttons).
 - **Responsive Mobile Layout (`360px`–`390px+`):** Hamburger navigation drawer, vertical MIDI tree (no awkward SVG swiping), `44px` sequencer touch targets, `touch-action: pan-x pan-y` horizontal scrollers, and zero page overflow.
 - **Social Preview & Favicon:** Custom `1200×630` Open Graph / Twitter Card banner (`assets/og-preview.jpg`) and inline SVG favicon.
+- **About Section (`#about`):** Compact project overview with GitHub repository/release links, stack & MIT metadata, and independent fan-project disclaimer.
 - **Agent-Ready Repository:** Ships with `AGENTS.md` persistent memory, `.agents/skills/` runbooks, and `.agents/hooks.json` lifecycle hooks.
 
 ## Four Setup Builds
@@ -71,7 +72,7 @@ node --check i18n.js
 node --check app.js
 node --check motion.js
 
-# 14 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, mobile & a11y guards)
+# 15 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, mobile & a11y guards)
 node --test tests/smoke.test.mjs
 
 # Live check of all 22 official Behringer URLs (HTTP 200 + exact page title)

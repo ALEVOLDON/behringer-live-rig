@@ -1524,6 +1524,43 @@ section[id] {
   color: #ccd1da;
 }
 
+/* ---------- About Section ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.about-lead {
+  max-width: 56ch;
+  margin: 1rem 0 1.75rem;
+  font-size: 1rem;
+  color: #cdd2da;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.about-meta {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+.about-disclaimer {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-block-start: 1px solid var(--line);
@@ -1837,7 +1874,8 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 
-  .config-card {
+  .config-card,
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1997,12 +2035,14 @@ dialog::backdrop {
     font-size: clamp(1.75rem, 1.1rem + 3vw, 2.4rem);
   }
 
-  .hero-actions {
+  .hero-actions,
+  .about-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .about-actions .btn {
     width: 100%;
   }
 
