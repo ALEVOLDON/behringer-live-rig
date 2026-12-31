@@ -20,6 +20,7 @@ jobs:
         run: |
           node --check i18n.js
           node --check app.js
+          node --check motion.js
 
       - name: Run smoke tests
         run: node --test tests/smoke.test.mjs

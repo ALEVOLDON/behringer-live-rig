@@ -24,6 +24,7 @@ test('required project files and images exist', () => {
     'styles.css',
     'i18n.js',
     'app.js',
+    'motion.js',
     'AGENTS.md',
     'README.md',
     'README.ru.md',
@@ -155,4 +156,9 @@ test('Open Graph and Twitter Card preview tags are configured', () => {
   assert.match(indexHtml, /property="og:image:height"\s+content="630"/);
   assert.match(indexHtml, /name="twitter:card"\s+content="summary_large_image"/);
   assert.match(indexHtml, /name="twitter:image"\s+content="https:\/\/alevoldon\.github\.io\/behringer-live-rig\/assets\/og-preview\.jpg"/);
+});
+
+test('lightweight 3D motion script is linked in index.html', () => {
+  assert.match(indexHtml, /<script src="motion\.js" defer><\/script>/);
+  assert.match(stylesCss, /\.hero-3d-canvas/);
 });
