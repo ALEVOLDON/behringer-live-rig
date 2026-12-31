@@ -33,11 +33,13 @@ Built with **zero frameworks and zero build steps**: pure HTML5, CSS3, vanilla E
 - **Full Bilingual UI (`RU / EN`):** Instant language switcher persisted in `localStorage` (`blive_lang`), translating navigation, hero, gear cards, modal detail sheets, routing SVG title, XR18 channel map, FX cards, all four setup tiers, sequencer labels, caveats, and SEO metadata.
 - **Core Club Rig Catalog (`7` units):** Role filters (`Rhythm & Perc`, `Bass / Acid`, `Chords & Pads`, `Brain & Mixer`), semantic `<article>` cards with direct official links, and native `<dialog closedby="any">` inspection sheets.
 - **Interactive Signal Routing (`#routing`):** Three accessible tabs with `hidden="until-found"` support:
-  - `CLOCK / MIDI` — SVG distribution diagram from `BCR32` master clock to `RD-9`, `Edge`, `Pro-800` / `DeepMind 12D`, `TD-3-MO` / `Grind`, and `Spice`.
+  - `CLOCK / MIDI` — horizontal SVG diagram on desktop/tablet (`> 760px`) and a crisp vertical HTML/CSS flow tree on mobile (`<= 760px`) from `BCR32` master clock to `RD-9`, `Edge`, `Pro-800` / `DeepMind 12D`, `TD-3-MO` / `Grind`, and `Spice`.
   - `AUDIO → XR18` — channel-by-channel mixer map with an isolated kick on `CH 01`.
   - `SIDECHAIN & FX` — practical compressor ducking, hall wash, and `132 BPM` dotted-eighth delay settings.
+- **Lightweight 3D Graphics & Smooth Motion (`motion.js`):** Zero-dependency Canvas 3D perspective wave grid + orbital rings in the Hero (reacts to mouse & sequencer, renders a crisp static frame under `prefers-reduced-motion: reduce`), desktop 3D card tilt with amber glare, smooth `<dialog>` transitions, and Hero scroll depth.
 - **16-Step Live Groove Preview (`#groove`):** Built-in Web Audio API sketch (Play/Stop, BPM `118–142`, resonant acid cutoff sweep, per-track mute, editable step buttons).
-- **Responsive Mobile Layout:** Hamburger navigation drawer, horizontal swipe hints for the SVG diagram and 16-step grid, touch-friendly controls, and zero page overflow at `390×844`.
+- **Responsive Mobile Layout (`360px`–`390px+`):** Hamburger navigation drawer, vertical MIDI tree (no awkward SVG swiping), `44px` sequencer touch targets, `touch-action: pan-x pan-y` horizontal scrollers, and zero page overflow.
+- **Social Preview & Favicon:** Custom `1200×630` Open Graph / Twitter Card banner (`assets/og-preview.jpg`) and inline SVG favicon.
 - **Agent-Ready Repository:** Ships with `AGENTS.md` persistent memory, `.agents/skills/` runbooks, and `.agents/hooks.json` lifecycle hooks.
 
 ## Four Setup Builds
@@ -67,8 +69,9 @@ Requires **Node.js 22+** (uses the built-in `node:test` runner, zero npm depende
 # Syntax checks
 node --check i18n.js
 node --check app.js
+node --check motion.js
 
-# Smoke test suite (i18n parity, local assets, Behringer URL format, a11y & CSS guards)
+# 14 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, mobile & a11y guards)
 node --test tests/smoke.test.mjs
 
 # Live check of all 22 official Behringer URLs (HTTP 200 + exact page title)
@@ -83,7 +86,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\skills\verify-behr
 ├── styles.css          # Dark industrial design system & mobile-first safeguards
 ├── i18n.js             # Complete RU / EN dictionary
 ├── app.js              # Catalog, filters, tabs, dialog, Web Audio sequencer
-├── assets/             # 16:9 dark editorial hardware photography
+├── motion.js           # Lightweight 3D Hero wave canvas & desktop card tilt FX
+├── assets/             # Editorial 16:9 hardware photos + 1200×630 og-preview.jpg
 ├── tests/
 │   └── smoke.test.mjs  # Zero-dependency Node.js smoke tests
 ├── .github/workflows/
