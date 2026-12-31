@@ -277,6 +277,9 @@ window.addEventListener('pointerup', () => {
   if (dragMoved) {
     syncActiveFromScroll();
     scrollToSlide(activeSlideIndex);
+    setTimeout(() => {
+      dragMoved = false;
+    }, 0);
   }
 });
 
@@ -785,6 +788,10 @@ function applyLanguage(lang) {
   document.getElementById('macroImg').alt = d.attrs.macroImgAlt;
   document.getElementById('stageImg').alt = d.attrs.stageImgAlt;
   document.getElementById('dialogCloseBtn').setAttribute('aria-label', d.attrs.dialogClose);
+  const fxBtn = document.getElementById('fxToggle');
+  if (fxBtn) fxBtn.setAttribute('title', d.attrs.fxToggleTitle);
+  if (carouselPrev) carouselPrev.setAttribute('aria-label', d.attrs.carouselPrev);
+  if (carouselNext) carouselNext.setAttribute('aria-label', d.attrs.carouselNext);
   const menuOpen = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-label', menuOpen ? d.attrs.menuBtnClose : d.attrs.menuBtnOpen);
 

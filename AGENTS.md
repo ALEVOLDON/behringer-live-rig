@@ -5,32 +5,36 @@ This file is the canonical project memory and rule set for AI agents working in 
 ## Project Overview
 
 - **Type:** Static bilingual (`RU / EN`) editorial landing page for an all-Behringer DAWless live electronic music setup.
-- **Location:** `C:\Users\alevo\Desktop\behringer-live-rig` (branch `main`, no build step, no package manager).
-- **Stack:** Vanilla HTML5, CSS3, ES6+ JavaScript, Web Audio API (16-step groove preview), Google Fonts (`Unbounded`, `Inter`, `JetBrains Mono`).
-- **Assets:** `assets/hero-rig.jpg`, `assets/macro-patch.jpg`, `assets/club-stage.jpg` (16:9 dark editorial hardware photography).
+- **Location:** `C:\Users\alevo\Desktop\behringer-live-rig` (branch `main`, GitHub: `ALEVOLDON/behringer-live-rig`, GitHub Pages: `https://alevoldon.github.io/behringer-live-rig/`).
+- **Stack:** Vanilla HTML5, CSS3, ES6+ JavaScript, Web Audio API (16-step groove preview), Canvas 3D Hero wave, GSAP `3.12.7` + `ScrollTrigger` (via jsDelivr CDN), Google Fonts (`Unbounded`, `Inter`, `JetBrains Mono`). Zero build step, zero npm dependencies.
+- **Assets:** `assets/hero-rig.jpg`, `assets/macro-patch.jpg`, `assets/club-stage.jpg` (16:9 dark editorial hardware photography), `assets/og-preview.jpg` (`1200×630` Open Graph / Twitter Card preview).
 
 ## File Map
 
 | File | Responsibility |
 | :--- | :--- |
-| `index.html` | Semantic markup, nav + mobile drawer (`#mobileNav`), Hero, Gear filter bar, Macro band, Routing SVG & tabs (`#routing`), 4 setup configs (`#configs`), Web Audio sequencer (`#groove`), Stage/caveats (`#stage`), native `<dialog id="gearDialog">`. |
-| `styles.css` | Industrial dark theme tokens (`#0B0C0E`, `#111317`, `#FF5E1A`, `#22D37F`), responsive layout (`960px`, `860px`, `760px`, `520px`), scroll-driven `view()` animations with `prefers-reduced-motion` guards. |
+| `index.html` | Semantic markup (`<body id="top">`), Open Graph / Twitter Card + inline SVG favicon, nav + mobile drawer (`#mobileNav`) + `#scrollProgress` + `#fxToggle`, Hero, 3D Gear Carousel (`#core`), Macro band, Routing SVG & mobile vertical tree (`#routing`), 4 setup configs (`#configs`), Web Audio sequencer (`#groove`), Stage/caveats (`#stage`), About (`#about`), native `<dialog id="gearDialog">`. |
+| `styles.css` | Industrial dark theme tokens (`#0B0C0E`, `#111317`, `#FF5E1A`, `#22D37F`), responsive layout (`960px`, `860px`, `760px`, `520px`, `400px`), scroll-snap 3D carousel (`carousel-card-3d`), vertical mobile MIDI tree, `@starting-style` `<dialog>` transitions, `prefers-reduced-motion` guards. |
 | `i18n.js` | Complete `window.I18N` dictionary (`ru` and `en`) for `text`, `html`, `attrs`, `metaTitle`, `metaDesc`, and `gear` descriptions. |
-| `app.js` | `GEAR_BASE` catalog, filtering, card rendering (`<article>` with separate detail button & external link), `<dialog>` logic + `closedby` fallback, accessible tabs, mobile menu, `localStorage` (`blive_lang`), Web Audio sequencer. |
+| `app.js` | `GEAR_BASE` catalog, filtering, 3D carousel navigation/dots/drag (desktop starts centered on `02 RD-9`, mobile on `01 BCR32`), `<dialog>` + `closedby` fallback, accessible tabs, mobile menu, `localStorage` (`blive_lang`), Web Audio sequencer, reliable `#top` smooth scroll. |
+| `motion.js` | 3D Canvas Hero wave + orbital rings (always renders crisp static frame under reduced motion, live animation when FX active), desktop 3D card tilt + glare, always-on `#scrollProgress` (clean handoff to GSAP), GSAP 3 + `ScrollTrigger` choreography, `#fxToggle` (`localStorage` key `blive_fx`). |
+| `tests/smoke.test.mjs` | Zero-dependency Node.js (`node:test`) smoke suite (`17` tests: files, local refs, i18n parity, `GEAR_BASE` sync, Behringer `/en/products/` URLs, OG tags, 3D carousel, GSAP, mobile/touch guards, `#top`, `#about`). |
+| `.github/workflows/ci.yml` | GitHub Actions CI on Node 22: `node --check` (`i18n.js`, `app.js`, `motion.js`) + `node --test tests/smoke.test.mjs`. |
 | `.agents/skills/` | Project runbooks: `verify-behringer-links` and `manage-rig-content`. |
 | `.agents/hooks.json` | Lifecycle hooks (`SessionStart` live repo context, `PostToolUse` JS syntax guard). |
 
 ## Core Project Rules
 
 1. **Zero-Build Static Simplicity**
-   - Keep the site working both over HTTP (`python -m http.server 4173`) and directly via `file://`.
+   - Keep the site working over HTTP (`python -m http.server 4173`), GitHub Pages, and directly via `file://`.
    - Do not introduce bundlers, frameworks, or npm dependencies unless explicitly requested.
+   - When updating `styles.css`, `i18n.js`, `app.js`, or `motion.js`, bump the `?v=` cache-busting query string consistently in `index.html`.
 
 2. **Bilingual Parity (`RU` + `EN`)**
-   - Any text change or new UI section **must** update `index.html` (default Russian markup) **and** both `window.I18N.ru` and `window.I18N.en` in `i18n.js`.
+   - Any text change or new UI section **must** update `index.html` (default Russian markup) **and** both `window.I18N.ru` and `window.I18N.en` in `i18n.js` (including `attrs` for `aria-label` / `title`).
    - Keep `data-i18n` for plain text (`textContent`) and `data-i18n-html` only for static trusted markup containing `<strong>` or verified `<a>` links.
    - Keep `GEAR_BASE` IDs in `app.js` aligned with `I18N.{ru,en}.gear` keys.
-   - Language switcher (`RU / EN`) must stay visible on both desktop and mobile viewports and persist in `localStorage` under `blive_lang`.
+   - Language switcher (`RU / EN`) and `FX` toggle must stay visible on both desktop and mobile (`360px+`) without header wrapping or overflow.
 
 3. **Official Behringer URLs (Critical Memory)**
    - Behringer uses **`https://www.behringer.com/en/products/<code>`**.
@@ -43,10 +47,13 @@ This file is the canonical project memory and rule set for AI agents working in 
 
 4. **HTML Semantics, Accessibility & Mobile Safety**
    - Never nest `<a>` inside `<button>` — gear cards use `<article class="gear-card">` with separate `Разбор →` / `Details →` button and external Behringer link(s).
-   - Keep `<dialog id="gearDialog" closedby="any">` free of redundant `role="dialog"` / `aria-modal`. Keep the `pointerdown`/`pointerup` light-dismiss fallback for Safari.
+   - Keep `id="top"` on `<body>` (never on sticky `<header>`).
+   - Keep `<dialog id="gearDialog" closedby="any">` free of redundant `role="dialog"` / `aria-modal`, and preserve the `pointerdown`/`pointerup` light-dismiss fallback for Safari.
    - Keep `[role="tabpanel"]` free of background/padding (put styling on `.panel-inner`) so `hidden="until-found"` works cleanly.
-   - **Grid overflow guard:** `.tabpanels-stack` must stay `grid-template-columns: minmax(0, 1fr);` and `[role="tabpanel"]`, `.panel-inner`, `.diagram-wrap` must stay `min-width: 0; max-width: 100%;` so the `720px` routing SVG scrolls internally without overflowing a `390px` viewport.
-   - Keep `prefers-reduced-motion` respected; do not add auto-playing audio.
+   - **Mobile safeguards (`360×800` & `390×844`):**
+     - `.tabpanels-stack` must stay `grid-template-columns: minmax(0, 1fr);` with `min-width: 0; max-width: 100%;` on panels.
+     - Keep `.routing-mobile-tree` visible on `<= 760px` (hiding `.diagram-wrap`) and `touch-action: pan-x pan-y; overscroll-behavior-x: contain;` on horizontal scrollers.
+     - Respect `prefers-reduced-motion` by default (explicit opt-in via `#fxToggle`); never auto-play audio.
 
 5. **Domain Accuracy**
    - Do not claim **Virtualizer 3D FX2000** syncs to MIDI Clock (it does not; delay times must be saved in ms presets).
@@ -60,15 +67,18 @@ This file is the canonical project memory and rule set for AI agents working in 
 6. **Communication & Git Conventions**
    - Respond to the user in **Russian** unless asked otherwise.
    - Write code, identifiers, technical comments, and **Conventional Commit** messages in **English**.
-   - Before committing, run syntax checks (`node --check i18n.js`, `node --check app.js`) and link verification when URLs changed.
+   - Before committing, run `node --check` on all JS files, `node --test tests/smoke.test.mjs`, and `check-links.ps1` when URLs changed.
 
 ## Quick Verification Commands
 
 ```powershell
 # JS syntax
-node --check i18n.js; node --check app.js
+node --check i18n.js; node --check app.js; node --check motion.js
 
-# Verify all Behringer URLs (HTTP 200 + real <title>)
+# Smoke tests (17 tests, zero npm deps)
+node --test tests/smoke.test.mjs
+
+# Verify all 22 Behringer URLs (HTTP 200 + real <title>)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\skills\verify-behringer-links\scripts\check-links.ps1
 
 # Local preview server

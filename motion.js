@@ -28,10 +28,11 @@
   }
   syncFxButton();
 
-  /* Always-on subtle scroll progress bar (safe under reduced motion too) */
+  /* Always-on subtle scroll progress bar (hands off cleanly once GSAP initializes) */
+  let gsapInitialized = false;
   const progressBarEl = document.getElementById('scrollProgress');
   function updateScrollBarFallback() {
-    if (!progressBarEl) return;
+    if (gsapInitialized || !progressBarEl) return;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     progressBarEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -354,10 +355,11 @@
   }
 
   /* ---------- 3. GSAP 3 + ScrollTrigger Choreography ---------- */
-  let gsapInitialized = false;
   function initGsap() {
     if (gsapInitialized || prefersReduced || !window.gsap || !window.ScrollTrigger) return;
     gsapInitialized = true;
+    window.removeEventListener('scroll', updateScrollBarFallback);
+    window.removeEventListener('resize', updateScrollBarFallback);
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add('gsap-active');
