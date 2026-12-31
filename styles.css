@@ -926,6 +926,8 @@ section[id] {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   padding-bottom: 0.5rem;
 }
 
@@ -934,6 +936,96 @@ section[id] {
   min-width: 720px;
   height: auto;
   display: block;
+  pointer-events: none;
+}
+
+/* Vertical Mobile Tree (shown on <= 760px) */
+.routing-mobile-tree {
+  display: none;
+}
+
+.mnode {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: #101216;
+}
+
+.mnode-master {
+  border-color: var(--accent);
+  border-width: 2px;
+  background: #1b120e;
+}
+
+.mnode-green {
+  border-color: rgb(34 211 127 / 0.55);
+  background: #0d1914;
+}
+
+.mnode-role {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.mnode-master .mnode-role {
+  color: var(--accent);
+}
+
+.mnode-green .mnode-role {
+  color: #5ee9a7;
+}
+
+.mnode strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.mnode-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mtree-bus {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  margin-inline-start: 0.9rem;
+  padding-inline-start: 1.25rem;
+  padding-block-start: 0.75rem;
+  border-inline-start: 2px solid var(--accent);
+}
+
+.mtree-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: -0.2rem;
+}
+
+.mtree-item {
+  position: relative;
+}
+
+.mtree-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.25rem;
+  inset-block-start: 1.45rem;
+  width: 1.25rem;
+  border-block-start: 2px solid var(--accent);
+}
+
+.mtree-sync {
+  padding: 0.38rem 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--led-green);
 }
 
 .wire {
@@ -1291,7 +1383,15 @@ section[id] {
   gap: 0.65rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.25rem;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.35rem;
+}
+
+.tablist,
+.filter-bar {
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
 }
 
 .seq-row {
@@ -1830,6 +1930,14 @@ dialog::backdrop {
     grid-column: 2;
     font-size: 0.82rem;
     color: var(--text-muted);
+  }
+
+  .diagram-wrap {
+    display: none;
+  }
+
+  .routing-mobile-tree {
+    display: grid;
   }
 
   .console-topbar {

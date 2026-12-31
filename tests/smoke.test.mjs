@@ -188,3 +188,10 @@ test('back-to-top anchor is on body rather than sticky header', () => {
   assert.doesNotMatch(indexHtml, /<header[^>]*id="top"/);
   assert.match(indexHtml, /href="#top"[^>]*data-i18n="footerTop"/);
 });
+
+test('mobile vertical routing tree and touch-action guards exist', () => {
+  assert.match(indexHtml, /class="routing-mobile-tree"/);
+  assert.match(stylesCss, /\.routing-mobile-tree\s*\{\s*display:\s*grid/);
+  assert.match(stylesCss, /touch-action:\s*pan-x pan-y/);
+  assert.match(stylesCss, /overscroll-behavior-x:\s*contain/);
+});

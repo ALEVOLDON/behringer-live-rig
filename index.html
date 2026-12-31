@@ -248,7 +248,6 @@
             <!-- Panel 1: MIDI / Clock -->
             <div role="tabpanel" id="panel-clock" aria-labelledby="tab-clock" tabindex="0">
               <div class="panel-inner routing-panel">
-                <p class="swipe-hint mono" data-i18n="swipeDiagram">← Свайпай схему →</p>
                 <div class="diagram-wrap" aria-label="MIDI and analog sync diagram">
                   <svg class="routing-svg" viewBox="0 0 920 340" role="img" aria-labelledby="svg-clock-title">
                     <title id="svg-clock-title" data-i18n="svgClockTitle">BCR32 раздаёт MIDI Clock и ноты на RD-9, Pro-800/DeepMind 12D, TD-3-MO и Spice</title>
@@ -300,6 +299,55 @@
                       <text x="408" y="317" class="node-name-sm">Spice — polyrhythmic engine</text>
                     </g>
                   </svg>
+                </div>
+
+                <!-- Vertical mobile-first MIDI/Clock tree (shown <= 760px, no awkward swipe needed) -->
+                <div class="routing-mobile-tree" aria-label="MIDI and analog sync flow">
+                  <div class="mnode mnode-master">
+                    <span class="mnode-role mono">MASTER CLOCK</span>
+                    <strong>BCR32</strong>
+                    <span class="mnode-meta mono">Zaquencer · 4×32 steps</span>
+                  </div>
+
+                  <div class="mtree-bus">
+                    <div class="mtree-label mono">MIDI OUT</div>
+
+                    <div class="mtree-item">
+                      <div class="mnode">
+                        <span class="mnode-role mono">CLOCK IN</span>
+                        <strong>RD-9</strong>
+                        <span class="mnode-meta mono">909 drums</span>
+                      </div>
+                      <div class="mtree-sync mono">↓ ANALOG SYNC (3.5 mm)</div>
+                      <div class="mnode mnode-green">
+                        <span class="mnode-role mono">ANALOG SYNC IN</span>
+                        <strong>Edge</strong>
+                        <span class="mnode-meta mono">DFAM perc</span>
+                      </div>
+                    </div>
+
+                    <div class="mtree-item">
+                      <div class="mnode">
+                        <span class="mnode-role mono">MIDI CH 1 · NOTES + CC</span>
+                        <strong>Pro-800 / DeepMind 12D</strong>
+                      </div>
+                    </div>
+
+                    <div class="mtree-item">
+                      <div class="mnode">
+                        <span class="mnode-role mono">MIDI CH 2 · CLOCK / NOTES</span>
+                        <strong>TD-3-MO / Grind</strong>
+                      </div>
+                    </div>
+
+                    <div class="mtree-item">
+                      <div class="mnode">
+                        <span class="mnode-role mono">MIDI / CV CLOCK IN</span>
+                        <strong>Spice</strong>
+                        <span class="mnode-meta mono">polyrhythmic engine</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="routing-notes">
