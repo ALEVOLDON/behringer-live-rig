@@ -4,9 +4,43 @@
    ============================================================ */
 
 (() => {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // User override stored in localStorage ('on' | 'off'), defaults to system preference
+  let fxEnabled = !systemReduced;
+  try {
+    const savedFx = localStorage.getItem('blive_fx');
+    if (savedFx === 'on') fxEnabled = true;
+    else if (savedFx === 'off') fxEnabled = false;
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  let prefersReduced = !fxEnabled;
+
+  const fxToggle = document.getElementById('fxToggle');
+  function syncFxButton() {
+    if (!fxToggle) return;
+    fxToggle.classList.toggle('is-active', fxEnabled);
+    fxToggle.setAttribute('aria-pressed', String(fxEnabled));
+    fxToggle.textContent = fxEnabled ? 'FX' : 'FX OFF';
+  }
+  syncFxButton();
+
+  /* Always-on subtle scroll progress bar (safe under reduced motion too) */
+  const progressBarEl = document.getElementById('scrollProgress');
+  function updateScrollBarFallback() {
+    if (!progressBarEl) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    progressBarEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+  window.addEventListener('scroll', updateScrollBarFallback, { passive: true });
+  window.addEventListener('resize', updateScrollBarFallback, { passive: true });
+  updateScrollBarFallback();
+
+  let startWaveLoop = null;
   /* ---------- 1. 3D Perspective Wave Grid + Rings in Hero ---------- */
   const hero = document.querySelector('.hero');
   if (hero) {
@@ -229,6 +263,7 @@
           rafId = requestAnimationFrame(draw);
         }
       }
+      startWaveLoop = ensureLoop;
 
       if (finePointer) {
         hero.addEventListener(
@@ -280,12 +315,13 @@
   }
 
   /* ---------- 2. Subtle 3D Tilt + Amber Glare on Interactive Cards ---------- */
-  if (!prefersReduced && finePointer) {
+  if (finePointer) {
     const TILT_SELECTOR = '.gear-card, .fx-card, .caveat-card';
 
     document.addEventListener(
       'pointermove',
       (e) => {
+        if (prefersReduced) return;
         const card = e.target.closest(TILT_SELECTOR);
         if (!card) return;
         const rect = card.getBoundingClientRect();
@@ -318,8 +354,10 @@
   }
 
   /* ---------- 3. GSAP 3 + ScrollTrigger Choreography ---------- */
+  let gsapInitialized = false;
   function initGsap() {
-    if (prefersReduced || !window.gsap || !window.ScrollTrigger) return;
+    if (gsapInitialized || prefersReduced || !window.gsap || !window.ScrollTrigger) return;
+    gsapInitialized = true;
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add('gsap-active');
@@ -464,4 +502,23 @@
   }
 
   initGsap();
+
+  if (fxToggle) {
+    fxToggle.addEventListener('click', () => {
+      fxEnabled = !fxEnabled;
+      try {
+        localStorage.setItem('blive_fx', fxEnabled ? 'on' : 'off');
+      } catch {
+        // Ignore storage restrictions
+      }
+      prefersReduced = !fxEnabled;
+      syncFxButton();
+      if (fxEnabled) {
+        initGsap();
+        if (typeof startWaveLoop === 'function') startWaveLoop();
+      } else {
+        window.location.reload();
+      }
+    });
+  }
 })();
