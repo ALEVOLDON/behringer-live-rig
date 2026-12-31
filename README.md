@@ -36,7 +36,7 @@ Built with **zero frameworks and zero build steps**: pure HTML5, CSS3, vanilla E
   - `CLOCK / MIDI` — horizontal SVG diagram on desktop/tablet (`> 760px`) and a crisp vertical HTML/CSS flow tree on mobile (`<= 760px`) from `BCR32` master clock to `RD-9`, `Edge`, `Pro-800` / `DeepMind 12D`, `TD-3-MO` / `Grind`, and `Spice`.
   - `AUDIO → XR18` — channel-by-channel mixer map with an isolated kick on `CH 01`.
   - `SIDECHAIN & FX` — practical compressor ducking, hall wash, and `132 BPM` dotted-eighth delay settings.
-- **Lightweight 3D Graphics & Smooth Motion (`motion.js`):** Zero-dependency Canvas 3D perspective wave grid + orbital rings in the Hero (reacts to mouse & sequencer, renders a crisp static frame under `prefers-reduced-motion: reduce`), desktop 3D card tilt with amber glare, smooth `<dialog>` transitions, and Hero scroll depth.
+- **Lightweight 3D Graphics & GSAP Motion (`motion.js`):** Zero-dependency Canvas 3D perspective wave grid + orbital rings in the Hero (reacts to mouse & sequencer, static frame under `prefers-reduced-motion: reduce`), plus **GSAP 3 + ScrollTrigger** choreography (Hero intro timeline, top scroll-progress bar, staggered section reveals, parallax photo bands, magnetic CTA hover, desktop 3D card tilt, and smooth `<dialog>` transitions).
 - **16-Step Live Groove Preview (`#groove`):** Built-in Web Audio API sketch (Play/Stop, BPM `118–142`, resonant acid cutoff sweep, per-track mute, editable step buttons).
 - **Responsive Mobile Layout (`360px`–`390px+`):** Hamburger navigation drawer, vertical MIDI tree (no awkward SVG swiping), `44px` sequencer touch targets, `touch-action: pan-x pan-y` horizontal scrollers, and zero page overflow.
 - **Social Preview & Favicon:** Custom `1200×630` Open Graph / Twitter Card banner (`assets/og-preview.jpg`) and inline SVG favicon.
@@ -72,7 +72,7 @@ node --check i18n.js
 node --check app.js
 node --check motion.js
 
-# 16 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, carousel, mobile & a11y guards)
+# 17 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, carousel, GSAP, mobile & a11y guards)
 node --test tests/smoke.test.mjs
 
 # Live check of all 22 official Behringer URLs (HTTP 200 + exact page title)

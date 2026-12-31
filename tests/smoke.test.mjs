@@ -211,3 +211,10 @@ test('3D gear carousel controls and slide-effect styles exist', () => {
   assert.match(stylesCss, /scroll-snap-type:\s*x mandatory/);
   assert.match(stylesCss, /@keyframes carousel-card-3d/);
 });
+
+test('GSAP ScrollTrigger CDN and scroll progress bar are wired', () => {
+  assert.match(indexHtml, /gsap@3\.12\.7\/dist\/gsap\.min\.js/);
+  assert.match(indexHtml, /gsap@3\.12\.7\/dist\/ScrollTrigger\.min\.js/);
+  assert.match(indexHtml, /id="scrollProgress"/);
+  assert.match(stylesCss, /\.scroll-progress/);
+});

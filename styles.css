@@ -125,6 +125,18 @@ section[id] {
   backdrop-filter: blur(14px);
 }
 
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, #ff935c 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .header-inner {
   height: 100%;
   display: flex;
@@ -2004,13 +2016,13 @@ dialog::backdrop {
       }
     }
 
-    .reveal {
+    :root:not(.gsap-active) .reveal {
       animation: reveal-up auto linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 38%;
     }
 
-    .hero-img {
+    :root:not(.gsap-active) .hero-img {
       animation: hero-depth auto linear both;
       animation-timeline: scroll(root block);
       animation-range: 0px 900px;

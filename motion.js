@@ -316,4 +316,152 @@
       { passive: true }
     );
   }
+
+  /* ---------- 3. GSAP 3 + ScrollTrigger Choreography ---------- */
+  function initGsap() {
+    if (prefersReduced || !window.gsap || !window.ScrollTrigger) return;
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('gsap-active');
+
+    // Top scroll progress bar
+    const progressBar = document.getElementById('scrollProgress');
+    if (progressBar) {
+      gsap.to(progressBar, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.25,
+        },
+      });
+    }
+
+    // Hero intro timeline
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.hero .eyebrow', { y: 18, opacity: 0, duration: 0.55 })
+      .from('.hero .hero-title', { y: 30, opacity: 0, duration: 0.72 }, '-=0.32')
+      .from('.hero .hero-lead', { y: 20, opacity: 0, duration: 0.55 }, '-=0.42')
+      .from('.hero .hero-actions .btn', { y: 16, opacity: 0, stagger: 0.1, duration: 0.48, clearProps: 'transform' }, '-=0.32')
+      .from('.hero .hero-metrics .metric', { y: 18, opacity: 0, stagger: 0.08, duration: 0.5, clearProps: 'transform' }, '-=0.3');
+
+    // Subtle Hero image scroll depth
+    const heroImg = document.querySelector('.hero-img');
+    if (heroImg && hero) {
+      gsap.fromTo(
+        heroImg,
+        { scale: 1, y: 0 },
+        {
+          scale: 1.09,
+          y: 52,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    }
+
+    // Parallax depth on full-bleed bands (Macro & Club Stage)
+    document.querySelectorAll('.macro-media img, .stage-media img').forEach((img) => {
+      const band = img.closest('section');
+      if (!band) return;
+      gsap.fromTo(
+        img,
+        { scale: 1.12, yPercent: -6 },
+        {
+          scale: 1.12,
+          yPercent: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: band,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    // Section reveals with clean scroll-triggered stagger
+    document.querySelectorAll('.reveal').forEach((el) => {
+      gsap.from(el, {
+        y: 28,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    });
+
+    // Staggered cards inside Caveats & Routing Notes
+    document.querySelectorAll('.caveats-grid, .routing-notes, .fx-grid').forEach((group) => {
+      const children = group.children;
+      if (!children.length) return;
+      gsap.from(children, {
+        y: 24,
+        opacity: 0,
+        duration: 0.62,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: group,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+
+    // Smooth micro-bounce on tab switches
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const panelId = tab.dataset.tabTarget;
+        const inner = panelId ? document.querySelector(`#${panelId} .panel-inner`) : null;
+        if (inner) {
+          gsap.fromTo(
+            inner,
+            { y: 12, opacity: 0.35 },
+            { y: 0, opacity: 1, duration: 0.36, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+    });
+
+    // Subtle magnetic hover on primary CTA buttons (desktop mouse only)
+    if (finePointer) {
+      document.querySelectorAll('.btn-primary').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: 'power2.out' });
+        });
+        btn.addEventListener('pointerleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)', clearProps: 'transform' });
+        });
+      });
+    }
+
+    // Keep triggers synced after dynamic filter updates
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+    });
+  }
+
+  initGsap();
 })();
