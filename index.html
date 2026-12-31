@@ -403,27 +403,54 @@
         <div class="section-head reveal">
           <div>
             <p class="section-kicker mono" data-i18n="cfgKicker">03 // МАСШТАБ СЕТАПА</p>
-            <h2 id="configs-title" class="section-title" data-i18n="cfgTitle">Три сборки под твою сцену</h2>
+            <h2 id="configs-title" class="section-title" data-i18n="cfgTitle">Четыре сборки под твою сцену</h2>
           </div>
           <p class="section-desc" data-i18n="cfgDesc">
-            От компактного рюкзачного джема до фестивального 4U-рэка с резервными SD-подложками.
+            От тихого настольного джема в наушниках до фестивального 4U-рэка с резервными SD-подложками.
           </p>
         </div>
 
         <div class="tabs-shell reveal" data-tabs="configs">
           <div class="tablist" role="tablist" aria-label="Setup configurations">
+            <button type="button" class="tab-btn" role="tab" id="tab-cfg-home" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-home" data-i18n="tabCfgHome">
+              01 // ДОМ
+            </button>
             <button type="button" class="tab-btn" role="tab" id="tab-cfg-backpack" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-backpack" data-i18n="tabCfgBackpack">
-              01 // РЮКЗАК
+              02 // РЮКЗАК
             </button>
             <button type="button" class="tab-btn" role="tab" id="tab-cfg-club" aria-selected="true" tabindex="0" data-tab-target="panel-cfg-club" data-i18n="tabCfgClub">
-              02 // КЛУБ (БАЗА)
+              03 // КЛУБ (БАЗА)
             </button>
             <button type="button" class="tab-btn" role="tab" id="tab-cfg-fest" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-fest" data-i18n="tabCfgFest">
-              03 // ФЕСТИВАЛЬ
+              04 // ФЕСТИВАЛЬ
             </button>
           </div>
 
           <div class="tabpanels-stack">
+            <!-- Home -->
+            <div role="tabpanel" id="panel-cfg-home" aria-labelledby="tab-cfg-home" hidden="until-found">
+              <div class="panel-inner config-card">
+                <div class="config-main">
+                  <span class="config-badge mono" data-i18n="cfg0Badge">НАСТОЛЬНЫЙ · НАУШНИКИ И ЗАПИСЬ В DAW</span>
+                  <h3 data-i18n="cfg0Title">Домашний джем-сетап</h3>
+                  <p data-i18n="cfg0Desc">Минимум места, скромный бюджет и максимум удовольствия от ручек. Питание мини-синтов от USB-C, аналоговый патчинг для экспериментов и прямая запись в компьютер через 4 входа.</p>
+                  <ul class="config-list" data-i18n-html="cfg0List">
+                    <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer"><strong>RD-6</strong></a> — компактные аналоговые ударные + встроенный дисторшн</li>
+                    <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-AAJ" target="_blank" rel="noopener noreferrer"><strong>Crave</strong></a> — полумодульный бас / лид и 32-шаговый секвенсор</li>
+                    <li><a class="gear-link" href="https://www.behringer.com/en/products/0722-ACI" target="_blank" rel="noopener noreferrer"><strong>JT-4000M Micro</strong></a> или <a class="gear-link" href="https://www.behringer.com/en/products/0722-ABF" target="_blank" rel="noopener noreferrer"><strong>Pro-VS Mini</strong></a> — карманный 4-голосный синт для пэдов и аккордов</li>
+                    <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — опционально, чтобы патчить с Crave и ловить живую перкуссию</li>
+                    <li><a class="gear-link" href="https://www.behringer.com/en/products/0805-AAT" target="_blank" rel="noopener noreferrer"><strong>UMC404HD</strong></a> — 4 входа, MIDI I/O и прямой мониторинг в наушники</li>
+                  </ul>
+                </div>
+                <div class="config-side">
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg0Kv1K">ПЛОЩАДЬ</span><strong data-i18n="cfg0Kv1V">Половина стола</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg0Kv2K">МОНИТОРИНГ</span><strong data-i18n="cfg0Kv2V">Наушники / мониторы</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg0Kv3K">СЦЕНА</span><strong data-i18n="cfg0Kv3V">Дом, YouTube, джемы</strong></div>
+                  <p class="config-tip" data-i18n-html="cfg0Tip">Удобная фишка для дома: <strong>UMC404HD</strong> работает как хаб для записи 4 моно-дорожек сразу в DAW, где можно добавить любимый реверб/дилей и не покупать внешний процессор эффектов.</p>
+                </div>
+              </div>
+            </div>
+
             <!-- Backpack -->
             <div role="tabpanel" id="panel-cfg-backpack" aria-labelledby="tab-cfg-backpack" hidden="until-found">
               <div class="panel-inner config-card">

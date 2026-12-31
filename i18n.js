@@ -68,11 +68,22 @@ window.I18N = {
       fx3Title: 'Ping-Pong / Tape Delay',
 
       cfgKicker: '03 // МАСШТАБ СЕТАПА',
-      cfgTitle: 'Три сборки под твою сцену',
-      cfgDesc: 'От компактного рюкзачного джема до фестивального 4U-рэка с резервными SD-подложками.',
-      tabCfgBackpack: '01 // РЮКЗАК',
-      tabCfgClub: '02 // КЛУБ (БАЗА)',
-      tabCfgFest: '03 // ФЕСТИВАЛЬ',
+      cfgTitle: 'Четыре сборки под твою сцену',
+      cfgDesc: 'От тихого настольного джема в наушниках до фестивального 4U-рэка с резервными SD-подложками.',
+      tabCfgHome: '01 // ДОМ',
+      tabCfgBackpack: '02 // РЮКЗАК',
+      tabCfgClub: '03 // КЛУБ (БАЗА)',
+      tabCfgFest: '04 // ФЕСТИВАЛЬ',
+
+      cfg0Badge: 'НАСТОЛЬНЫЙ · НАУШНИКИ И ЗАПИСЬ В DAW',
+      cfg0Title: 'Домашний джем-сетап',
+      cfg0Desc: 'Минимум места, скромный бюджет и максимум удовольствия от ручек. Питание мини-синтов от USB-C, аналоговый патчинг для экспериментов и прямая запись в компьютер через 4 входа.',
+      cfg0Kv1K: 'ПЛОЩАДЬ',
+      cfg0Kv1V: 'Половина стола',
+      cfg0Kv2K: 'МОНИТОРИНГ',
+      cfg0Kv2V: 'Наушники / мониторы',
+      cfg0Kv3K: 'СЦЕНА',
+      cfg0Kv3V: 'Дом, YouTube, джемы',
 
       cfg1Badge: 'ПОРТАТИВНЫЙ · МИНИМУМ КОММУТАЦИИ',
       cfg1Title: 'Рюкзачный DAWless',
@@ -133,6 +144,13 @@ window.I18N = {
       fx1Body: 'Отдельный кабель с <strong>Kick Out</strong> на RD-9 кормит вход Key компрессора XR18. Бас (TD-3-MO) и пэды (Pro-800/DeepMind) дышат ровно под каждую бочку — даже когда ты уводишь фейдер кика в тишину на яме.',
       fx2Body: 'Один поворот посыла на <strong>Edge / Spice / Pro-800</strong> превращает сухой луп в густое облако. Пока оно тает в пространстве, ты спокойно меняешь паттерны на RD-9 и TD-3-MO.',
       fx3Body: 'Настроенный в ритм трека (например, 3/16 при 132 BPM = 341 мс) стерео-дилей растягивает короткие стабы и щелчки в широкое клубное пространство.',
+      cfg0List: `
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer"><strong>RD-6</strong></a> — компактные аналоговые ударные + встроенный дисторшн</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-AAJ" target="_blank" rel="noopener noreferrer"><strong>Crave</strong></a> — полумодульный бас / лид и 32-шаговый секвенсор</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0722-ACI" target="_blank" rel="noopener noreferrer"><strong>JT-4000M Micro</strong></a> или <a class="gear-link" href="https://www.behringer.com/en/products/0722-ABF" target="_blank" rel="noopener noreferrer"><strong>Pro-VS Mini</strong></a> — карманный 4-голосный синт для пэдов и аккордов</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — опционально, чтобы патчить с Crave и ловить живую перкуссию</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0805-AAT" target="_blank" rel="noopener noreferrer"><strong>UMC404HD</strong></a> — 4 входа, MIDI I/O и прямой мониторинг в наушники</li>`,
+      cfg0Tip: 'Удобная фишка для дома: <strong>UMC404HD</strong> работает как хаб для записи 4 моно-дорожек сразу в DAW, где можно добавить любимый реверб/дилей и не покупать внешний процессор эффектов.',
       cfg1List: `
         <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAB" target="_blank" rel="noopener noreferrer"><strong>RD-9</strong></a> (или <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer">RD-6</a> / <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAO" target="_blank" rel="noopener noreferrer">RD-8</a>) — ритм-основа</li>
         <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — индустриальная перкуссия</li>
@@ -287,11 +305,22 @@ window.I18N = {
       fx3Title: 'Ping-Pong / Tape Delay',
 
       cfgKicker: '03 // RIG SCALE',
-      cfgTitle: 'Three builds for any stage',
-      cfgDesc: 'From a carry-on backpack jam rig to a 4U festival flight case with redundant SD backing tracks.',
-      tabCfgBackpack: '01 // BACKPACK',
-      tabCfgClub: '02 // CLUB (CORE)',
-      tabCfgFest: '03 // FESTIVAL',
+      cfgTitle: 'Four builds for any stage',
+      cfgDesc: 'From a quiet desktop headphone jam to a 4U festival flight case with redundant SD backing tracks.',
+      tabCfgHome: '01 // HOME',
+      tabCfgBackpack: '02 // BACKPACK',
+      tabCfgClub: '03 // CLUB (CORE)',
+      tabCfgFest: '04 // FESTIVAL',
+
+      cfg0Badge: 'DESKTOP · HEADPHONES & DAW CAPTURE',
+      cfg0Title: 'Home jam setup',
+      cfg0Desc: 'Small footprint, modest budget, and pure hands-on fun. USB-C powered mini synths, patchable analog sound design, and four direct recording inputs into your computer.',
+      cfg0Kv1K: 'FOOTPRINT',
+      cfg0Kv1V: 'Half a desk',
+      cfg0Kv2K: 'MONITORING',
+      cfg0Kv2V: 'Headphones / monitors',
+      cfg0Kv3K: 'USE CASE',
+      cfg0Kv3V: 'Home, YouTube, jams',
 
       cfg1Badge: 'PORTABLE · MINIMAL CABLING',
       cfg1Title: 'Backpack DAWless',
@@ -352,6 +381,13 @@ window.I18N = {
       fx1Body: 'A dedicated cable from <strong>Kick Out</strong> on the RD-9 feeds the XR18 compressor Key input. Bass (TD-3-MO) and pads breathe tightly under every kick — even when you pull the kick fader down in a break.',
       fx2Body: 'One turn of the send knob on <strong>Edge / Spice / Pro-800</strong> blooms dry loops into a dense wash. While the tail fills the room, swap patterns safely on RD-9 and TD-3-MO.',
       fx3Body: 'Timed to your track (for example 3/16 at 132 BPM = 341 ms), stereo delay stretches short stabs and clicks into wide club space.',
+      cfg0List: `
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer"><strong>RD-6</strong></a> — compact analog drums with onboard distortion</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-AAJ" target="_blank" rel="noopener noreferrer"><strong>Crave</strong></a> — semi-modular bass / lead &amp; 32-step sequencer</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0722-ACI" target="_blank" rel="noopener noreferrer"><strong>JT-4000M Micro</strong></a> or <a class="gear-link" href="https://www.behringer.com/en/products/0722-ABF" target="_blank" rel="noopener noreferrer"><strong>Pro-VS Mini</strong></a> — pocket 4-voice synth for pads &amp; chords</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — optional add-on for patching with Crave &amp; wild perc</li>
+        <li><a class="gear-link" href="https://www.behringer.com/en/products/0805-AAT" target="_blank" rel="noopener noreferrer"><strong>UMC404HD</strong></a> — 4 inputs, MIDI I/O &amp; zero-latency headphone monitoring</li>`,
+      cfg0Tip: 'Smart home trick: use <strong>UMC404HD</strong> to record 4 mono tracks straight into your DAW, where software reverb and delay replace extra outboard FX boxes.',
       cfg1List: `
         <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAB" target="_blank" rel="noopener noreferrer"><strong>RD-9</strong></a> (or <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer">RD-6</a> / <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAO" target="_blank" rel="noopener noreferrer">RD-8</a>) — rhythm anchor</li>
         <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — industrial percussion</li>
