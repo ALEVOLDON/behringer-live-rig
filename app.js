@@ -135,21 +135,42 @@ function renderGear() {
   for (const base of items) {
     const loc = d.gear[base.id];
     const card = document.createElement('article');
-    card.className = 'gear-card';
+    const isHub = base.id === 'xr18';
+    card.className = isHub ? 'gear-card gear-card--wide' : 'gear-card';
     card.dataset.role = base.role;
 
     const cardLinksHtml =
       base.links.length === 1
         ? `<a class="gear-ext-link" href="${base.links[0].url}" target="_blank" rel="noopener noreferrer" aria-label="${base.model}${d.gearLinkSuffix}">behringer.com ↗</a>`
         : base.links
-            .slice(0, base.id === 'poly' ? 2 : 1)
+            .slice(0, isHub ? 3 : base.id === 'poly' ? 2 : 1)
             .map(
               (l) =>
                 `<a class="gear-ext-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name} ↗</a>`
             )
             .join('');
 
-    card.innerHTML = `
+    card.innerHTML = isHub
+      ? `
+      <div class="gear-hub-main">
+        <div class="gear-card-top">
+          <span class="gear-index">${base.index}</span>
+          <span class="gear-role-badge">${loc.roleLabel}</span>
+        </div>
+        <h3 class="gear-model">${base.model}</h3>
+        <p class="gear-desc">${loc.short}</p>
+      </div>
+      <div class="gear-hub-side">
+        <div class="gear-tags">
+          ${base.tags.map((t) => `<span class="gear-tag">${t}</span>`).join('')}
+        </div>
+        <div class="gear-card-foot">
+          <button type="button" class="gear-cta" aria-label="${d.text.cardReviewBtn.replace(' →', '')}: ${base.model}">${d.text.cardReviewBtn}</button>
+          <div class="gear-ext-links">${cardLinksHtml}</div>
+        </div>
+      </div>
+    `
+      : `
       <div class="gear-card-top">
         <span class="gear-index">${base.index}</span>
         <span class="gear-role-badge">${loc.roleLabel}</span>
