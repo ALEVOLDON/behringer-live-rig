@@ -1,26 +1,57 @@
+<div align="center">
+
 # BEHRINGER LIVE // RIG 26
 
-Bilingual (`RU / EN`), mobile-friendly editorial landing page showcasing a **100% Behringer DAWless live electronic music setup** — from a quiet desktop home jam rig to a 4U festival flight case.
+**100% Behringer DAWless live electronic music setup — interactive landing page & hardware guide**
 
-**Zero build step:** pure HTML, CSS, vanilla ES6+, Web Audio API, and verified official `behringer.com` product links.
+[**English**](./README.md) · [Русский](./README.ru.md)
+
+[![CI](https://github.com/ALEVOLDON/behringer-live-rig/actions/workflows/ci.yml/badge.svg)](https://github.com/ALEVOLDON/behringer-live-rig/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff5e1a.svg)](./LICENSE)
+[![Zero Build](https://img.shields.io/badge/Build-Zero%20Dependencies-22d37f.svg)](#local-preview)
+[![Languages](https://img.shields.io/badge/Languages-RU%20%2F%20EN-f3f4f6.svg)](#features)
+[![Web Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-ff5e1a.svg)](#features)
+
+<br>
+
+![BEHRINGER LIVE // RIG 26 — Dark hardware live setup](./assets/hero-rig.jpg)
+
+</div>
+
+---
+
+A bilingual (`RU / EN`), mobile-friendly editorial landing page designed around an **all-Behringer DAWless live rig** — scaling cleanly from a quiet desktop headphone jam setup to a 4U festival flight case.
+
+Built with **zero frameworks and zero build steps**: pure HTML5, CSS3, vanilla ES6+, Web Audio API, and **22 live-verified official `behringer.com` product URLs**.
+
+## Live Demo
+
+- **GitHub Pages:** [https://alevoldon.github.io/behringer-live-rig/](https://alevoldon.github.io/behringer-live-rig/)
 
 ## Features
 
-- **Bilingual UI (`RU / EN`):** Instant language switcher persisted in `localStorage` (`blive_lang`), translating navigation, hero, gear cards, modal details, SVG diagram title, channel strip, FX cards, all four setup builds, sequencer labels, caveats, and metadata.
-- **Core Rig Catalog (`7` units):** Role filters (`Rhythm`, `Bass / Acid`, `Chords & Pads`, `Brain & Mixer`), semantic `<article>` cards with direct official product links, and native `<dialog closedby="any">` detail sheets.
-- **Interactive Routing (`#routing`):** Three accessible tabs (`CLOCK / MIDI` SVG diagram, `AUDIO → XR18` channel strip map, and `SIDECHAIN & FX` settings).
-- **Four Setup Builds (`#configs`):**
-  1. **01 // HOME:** `RD-6`, `Crave`, `JT-4000M Micro` / `Pro-VS Mini`, optional `Edge`, `UMC404HD`.
-  2. **02 // BACKPACK:** `RD-9` (`RD-6` / `RD-8`), `Edge`, `Grind`, `TD-3-MO`, `FLOW 8` (alt: `Xenyx 1202SFX` + `FX2000`).
-  3. **03 // CLUB (CORE):** `BCR32`, `RD-9`, `Edge`, `Spice`, `TD-3-MO` / `Grind`, `Pro-800` / `DeepMind 12D`, `X Air XR18`.
-  4. **04 // FESTIVAL:** `WING Rack`, `BCR32`, `RD-9`, `LM Drum`, `RD-78`, `Edge`, `Spice`, `Wave`, `DeepMind 12D`.
-- **Live Groove Preview (`#groove`):** 16-step Web Audio API sequencer (Play/Stop, BPM `118–142`, acid filter cutoff, per-track mute, editable steps).
-- **Responsive Mobile Layout:** Hamburger navigation drawer, touch-friendly swipe hints for the SVG routing diagram and 16-step grid, and zero horizontal page overflow at `390px`.
-- **Agent-Ready Workspace:** Includes `AGENTS.md`, project skills under `.agents/skills/`, and lifecycle hooks under `.agents/hooks.json`.
+- **Full Bilingual UI (`RU / EN`):** Instant language switcher persisted in `localStorage` (`blive_lang`), translating navigation, hero, gear cards, modal detail sheets, routing SVG title, XR18 channel map, FX cards, all four setup tiers, sequencer labels, caveats, and SEO metadata.
+- **Core Club Rig Catalog (`7` units):** Role filters (`Rhythm & Perc`, `Bass / Acid`, `Chords & Pads`, `Brain & Mixer`), semantic `<article>` cards with direct official links, and native `<dialog closedby="any">` inspection sheets.
+- **Interactive Signal Routing (`#routing`):** Three accessible tabs with `hidden="until-found"` support:
+  - `CLOCK / MIDI` — SVG distribution diagram from `BCR32` master clock to `RD-9`, `Edge`, `Pro-800` / `DeepMind 12D`, `TD-3-MO` / `Grind`, and `Spice`.
+  - `AUDIO → XR18` — channel-by-channel mixer map with an isolated kick on `CH 01`.
+  - `SIDECHAIN & FX` — practical compressor ducking, hall wash, and `132 BPM` dotted-eighth delay settings.
+- **16-Step Live Groove Preview (`#groove`):** Built-in Web Audio API sketch (Play/Stop, BPM `118–142`, resonant acid cutoff sweep, per-track mute, editable step buttons).
+- **Responsive Mobile Layout:** Hamburger navigation drawer, horizontal swipe hints for the SVG diagram and 16-step grid, touch-friendly controls, and zero page overflow at `390×844`.
+- **Agent-Ready Repository:** Ships with `AGENTS.md` persistent memory, `.agents/skills/` runbooks, and `.agents/hooks.json` lifecycle hooks.
+
+## Four Setup Builds
+
+| Tier | Venue / Use Case | Core Hardware |
+| :--- | :--- | :--- |
+| **01 // HOME** | Desktop jams, headphones, DAW capture | [RD-6](https://www.behringer.com/en/products/0704-AAI), [Crave](https://www.behringer.com/en/products/0718-AAJ), [JT-4000M Micro](https://www.behringer.com/en/products/0722-ACI) / [Pro-VS Mini](https://www.behringer.com/en/products/0722-ABF), optional [Edge](https://www.behringer.com/en/products/0718-ABM), [UMC404HD](https://www.behringer.com/en/products/0805-AAT) |
+| **02 // BACKPACK** | Bars, streams, carry-on sets | [RD-9](https://www.behringer.com/en/products/0704-AAB) ([RD-6](https://www.behringer.com/en/products/0704-AAI) / [RD-8](https://www.behringer.com/en/products/0704-AAO)), [Edge](https://www.behringer.com/en/products/0718-ABM), [Grind](https://www.behringer.com/en/products/0718-ACI), [TD-3-MO](https://www.behringer.com/en/products/0718-ABX), [FLOW 8](https://www.behringer.com/en/products/0603-AEW) *(alt: [Xenyx 1202SFX](https://www.behringer.com/en/products/0601-AHS) + [FX2000](https://www.behringer.com/en/products/0828-AAG))* |
+| **03 // CLUB (CORE)** | Clubs up to 800–1000 cap | [BCR32](https://www.behringer.com/en/products/0715-AAW), [RD-9](https://www.behringer.com/en/products/0704-AAB), [Edge](https://www.behringer.com/en/products/0718-ABM), [Spice](https://www.behringer.com/en/products/0718-ACD), [TD-3-MO](https://www.behringer.com/en/products/0718-ABX) / [Grind](https://www.behringer.com/en/products/0718-ACI), [Pro-800](https://www.behringer.com/en/products/0718-ABF) / [DeepMind 12D](https://www.behringer.com/en/products/0718-AAA), [XR18](https://www.behringer.com/en/products/0605-AAD) |
+| **04 // FESTIVAL** | Touring 4U flight case, main stage | [WING Rack](https://www.behringer.com/en/products/0604-AAE), [BCR32](https://www.behringer.com/en/products/0715-AAW), [RD-9](https://www.behringer.com/en/products/0704-AAB), [LM Drum](https://www.behringer.com/en/products/0704-AAC), [RD-78](https://www.behringer.com/en/products/0704-AAR), [Edge](https://www.behringer.com/en/products/0718-ABM), [Spice](https://www.behringer.com/en/products/0718-ACD), [Wave](https://www.behringer.com/en/products/0722-ABD), [DeepMind 12D](https://www.behringer.com/en/products/0718-AAA) |
 
 ## Local Preview
 
-Open `index.html` directly in a browser, or run a local server:
+Open `index.html` directly in your browser, or serve it locally:
 
 ```powershell
 python -m http.server 4173 --directory .
@@ -33,14 +64,14 @@ Then visit `http://127.0.0.1:4173/`.
 Requires **Node.js 22+** (uses the built-in `node:test` runner, zero npm dependencies):
 
 ```powershell
-# Syntax check
+# Syntax checks
 node --check i18n.js
 node --check app.js
 
-# Smoke tests (i18n parity, local assets, Behringer URL format, a11y & CSS guards)
+# Smoke test suite (i18n parity, local assets, Behringer URL format, a11y & CSS guards)
 node --test tests/smoke.test.mjs
 
-# Live check of all 22 Behringer product URLs (HTTP 200 + real <title>)
+# Live check of all 22 official Behringer URLs (HTTP 200 + exact page title)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\skills\verify-behringer-links\scripts\check-links.ps1
 ```
 
@@ -48,24 +79,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\skills\verify-behr
 
 ```text
 .
-├── index.html          # Semantic markup, routing SVG, configs, dialog
-├── styles.css          # Dark industrial design system & responsive layout
+├── index.html          # Semantic markup, routing SVG, 4 configs, native dialog
+├── styles.css          # Dark industrial design system & mobile-first safeguards
 ├── i18n.js             # Complete RU / EN dictionary
 ├── app.js              # Catalog, filters, tabs, dialog, Web Audio sequencer
 ├── assets/             # 16:9 dark editorial hardware photography
 ├── tests/
 │   └── smoke.test.mjs  # Zero-dependency Node.js smoke tests
 ├── .github/workflows/
-│   └── ci.yml          # GitHub Actions syntax & smoke test check
-├── .agents/            # Antigravity skills & lifecycle hooks
-├── AGENTS.md           # Persistent agent memory and project rules
+│   └── ci.yml          # GitHub Actions syntax & smoke tests
+├── .agents/            # Antigravity project skills & lifecycle hooks
+├── AGENTS.md           # Persistent agent memory & engineering rules
+├── README.md           # English documentation
+├── README.ru.md        # Russian documentation
 └── LICENSE             # MIT License
 ```
 
 ## Honest Notes
 
-- The **FX2000** does not sync delay times to MIDI Clock — save delay presets in milliseconds for fixed BPMs, or use onboard DSP FX on `XR18` / `WING Rack`.
-- Behringer currently has no Octatrack/Digitakt-class live stem sampler/looper with timestretching; use long reverb/delay sends on `XR18` / `WING Rack` to bridge pattern changes.
+- **FX2000** does **not** sync delay times to MIDI Clock — save delay presets in milliseconds for fixed BPMs, or rely on the onboard DSP FX inside `XR18` / `WING Rack`.
+- Behringer currently offers no Octatrack/Digitakt-class live stem sampler/looper with timestretching; use long hall/delay sends on `XR18` / `WING Rack` to bridge pattern changes.
 
 ## License
 

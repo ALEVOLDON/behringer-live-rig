@@ -26,6 +26,7 @@ test('required project files and images exist', () => {
     'app.js',
     'AGENTS.md',
     'README.md',
+    'README.ru.md',
     'LICENSE',
     'assets/hero-rig.jpg',
     'assets/macro-patch.jpg',
