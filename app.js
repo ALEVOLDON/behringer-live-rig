@@ -131,6 +131,7 @@ const carouselNext = document.getElementById('carouselNext');
 const carouselCounter = document.getElementById('carouselCounter');
 const carouselDots = document.getElementById('carouselDots');
 let activeSlideIndex = 0;
+let carouselInitialized = false;
 
 function formatSlideNum(n) {
   return String(n).padStart(2, '0');
@@ -328,10 +329,13 @@ function renderGear(resetScroll = false) {
 
   buildCarouselDots(items.length);
   if (resetScroll || activeSlideIndex >= items.length) {
-    activeSlideIndex = 0;
-    gearGrid.scrollTo({ left: 0, behavior: 'auto' });
+    const isDesktop = window.matchMedia('(min-width: 960px)').matches;
+    const defaultStart = isDesktop && items.length >= 3 ? 1 : 0;
+    activeSlideIndex = defaultStart;
+    requestAnimationFrame(() => scrollToSlide(defaultStart, false));
+  } else {
+    updateCarouselUI();
   }
-  updateCarouselUI();
   requestAnimationFrame(applyCarouselFallbackEffects);
 }
 
@@ -790,7 +794,8 @@ function applyLanguage(lang) {
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  renderGear();
+  renderGear(!carouselInitialized);
+  carouselInitialized = true;
   if (activeDialogItemId) {
     const activeItem = GEAR_BASE.find((g) => g.id === activeDialogItemId);
     if (activeItem) populateDialog(activeItem);

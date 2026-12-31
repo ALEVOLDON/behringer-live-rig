@@ -610,8 +610,8 @@ section[id] {
   margin-inline: calc(clamp(0.75rem, 2vw, 1.5rem) * -1);
   padding-inline: clamp(0.75rem, 2vw, 1.5rem);
   overflow: clip;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 2%, black 98%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 2%, black 98%, transparent 100%);
 }
 
 .gear-grid.gear-track {
@@ -626,7 +626,7 @@ section[id] {
   scroll-behavior: smooth;
   scrollbar-width: none;
   padding-block: 1.15rem 1.35rem;
-  padding-inline: max(1rem, calc(50% - 195px));
+  padding-inline: max(1rem, calc(50% - 182px));
   cursor: grab;
 }
 
@@ -642,7 +642,7 @@ section[id] {
 }
 
 .gear-grid.gear-track > .gear-card {
-  flex: 0 0 min(390px, 84vw);
+  flex: 0 0 min(364px, 84vw);
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
