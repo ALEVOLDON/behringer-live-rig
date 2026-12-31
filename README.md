@@ -14,7 +14,7 @@
 
 <br>
 
-![BEHRINGER LIVE // RIG 26 — Dark hardware live setup](./assets/hero-rig.jpg)
+![BEHRINGER LIVE // RIG 26 — Dark hardware live setup](./assets/og-preview.jpg)
 
 </div>
 

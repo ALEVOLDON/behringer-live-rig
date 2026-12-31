@@ -31,6 +31,7 @@ test('required project files and images exist', () => {
     'assets/hero-rig.jpg',
     'assets/macro-patch.jpg',
     'assets/club-stage.jpg',
+    'assets/og-preview.jpg',
   ];
   for (const rel of required) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing required file: ${rel}`);
@@ -44,7 +45,8 @@ test('all local asset references in index.html exist', () => {
       ref.startsWith('http://') ||
       ref.startsWith('https://') ||
       ref.startsWith('#') ||
-      ref.startsWith('mailto:')
+      ref.startsWith('mailto:') ||
+      ref.startsWith('data:')
     ) {
       continue;
     }
@@ -145,4 +147,12 @@ test('accessibility and mobile overflow safeguards remain intact', () => {
   assert.match(stylesCss, /grid-template-columns:\s*minmax\(0,\s*1fr\)/, 'Missing .tabpanels-stack minmax(0, 1fr) guard');
   assert.match(stylesCss, /prefers-reduced-motion:\s*no-preference/, 'Missing reduced-motion guard');
   assert.match(stylesCss, /overscroll-behavior:\s*contain/, 'Missing modal scroll containment');
+});
+
+test('Open Graph and Twitter Card preview tags are configured', () => {
+  assert.match(indexHtml, /property="og:image"\s+content="https:\/\/alevoldon\.github\.io\/behringer-live-rig\/assets\/og-preview\.jpg"/);
+  assert.match(indexHtml, /property="og:image:width"\s+content="1200"/);
+  assert.match(indexHtml, /property="og:image:height"\s+content="630"/);
+  assert.match(indexHtml, /name="twitter:card"\s+content="summary_large_image"/);
+  assert.match(indexHtml, /name="twitter:image"\s+content="https:\/\/alevoldon\.github\.io\/behringer-live-rig\/assets\/og-preview\.jpg"/);
 });

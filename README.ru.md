@@ -14,7 +14,7 @@
 
 <br>
 
-![BEHRINGER LIVE // RIG 26 — Тёмный аппаратный лайв-сетап](./assets/hero-rig.jpg)
+![BEHRINGER LIVE // RIG 26 — Тёмный аппаратный лайв-сетап](./assets/og-preview.jpg)
 
 </div>
 
