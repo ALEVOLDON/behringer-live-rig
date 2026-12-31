@@ -848,11 +848,13 @@ section[id] {
 .tablist {
   display: flex;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   gap: 0.25rem;
   border-block-end: 1px solid var(--line);
   margin-bottom: 1.5rem;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
+  scroll-padding-inline: 1rem;
 }
 
 .tablist::-webkit-scrollbar {
@@ -1288,6 +1290,7 @@ section[id] {
   display: grid;
   gap: 0.65rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 0.25rem;
 }
 
@@ -1841,8 +1844,21 @@ dialog::backdrop {
     max-width: none;
   }
 
+  .console-control input[type="range"] {
+    min-height: 36px;
+  }
+
+  .seq-row {
+    grid-template-columns: 152px repeat(16, minmax(36px, 1fr));
+    min-width: 820px;
+  }
+
+  .track-toggle {
+    min-height: 44px;
+  }
+
   .step-btn {
-    height: 40px;
+    height: 44px;
   }
 
   .macro-band {
@@ -1895,6 +1911,10 @@ dialog::backdrop {
     padding: 1.1rem;
   }
 
+  .spec-kv strong {
+    text-align: end;
+  }
+
   dialog {
     width: calc(100% - 1rem);
     max-height: 90dvh;
@@ -1907,5 +1927,13 @@ dialog::backdrop {
 
   .dialog-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  #routing .tab-btn {
+    padding: 0.68rem 0.56rem;
+    font-size: 0.67rem;
+    letter-spacing: 0.01em;
   }
 }

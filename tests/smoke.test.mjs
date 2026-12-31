@@ -162,3 +162,23 @@ test('lightweight 3D motion script is linked in index.html', () => {
   assert.match(indexHtml, /<script src="motion\.js" defer><\/script>/);
   assert.match(stylesCss, /\.hero-3d-canvas/);
 });
+
+test('mobile viewport, touch scrolling, and touch-target safeguards exist', () => {
+  assert.match(indexHtml, /name="viewport"[^>]*viewport-fit=cover/);
+  for (const cls of ['.tablist', '.filter-bar', '.diagram-wrap', '.seq-grid']) {
+    const escaped = cls.replace('.', '\\.');
+    assert.match(
+      stylesCss,
+      new RegExp(`${escaped}\\s*\\{[^}]*overflow-x:\\s*auto`),
+      `Missing overflow-x: auto on ${cls}`
+    );
+    assert.match(
+      stylesCss,
+      new RegExp(`${escaped}\\s*\\{[^}]*-webkit-overflow-scrolling:\\s*touch`),
+      `Missing touch scrolling on ${cls}`
+    );
+  }
+  assert.match(stylesCss, /\.step-btn\s*\{\s*height:\s*44px/);
+  assert.match(stylesCss, /\.track-toggle\s*\{\s*min-height:\s*44px/);
+  assert.match(stylesCss, /@media\s*\(max-width:\s*400px\)/);
+});
