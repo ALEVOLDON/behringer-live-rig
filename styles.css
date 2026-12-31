@@ -170,6 +170,159 @@ section[id] {
   color: var(--text);
 }
 
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.lang-btn {
+  padding: 0.28rem 0.58rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+}
+
+.lang-btn.is-active {
+  background: var(--accent);
+  color: #0b0c0e;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / 0.03);
+  cursor: pointer;
+  place-items: center;
+  padding: 0;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.menu-bars {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: background-color 0.16s ease;
+}
+
+.menu-bars::before,
+.menu-bars::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.menu-bars::before {
+  top: -6px;
+}
+
+.menu-bars::after {
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.mobile-nav {
+  border-block-start: 1px solid var(--line);
+  background: rgb(11 12 14 / 0.99);
+  backdrop-filter: blur(18px);
+}
+
+.mobile-nav-inner {
+  display: grid;
+  padding-block: 0.75rem 1.25rem;
+  gap: 0.15rem;
+}
+
+.mobile-nav-inner a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 0.25rem;
+  border-block-end: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.mobile-nav-inner a:hover,
+.mobile-nav-inner a:focus-visible {
+  color: var(--accent);
+}
+
+.mobile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.mobile-status.is-playing .status-led {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.swipe-hint {
+  display: none;
+  margin: 0 0 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
 .header-status {
   display: inline-flex;
   align-items: center;
@@ -439,7 +592,7 @@ section[id] {
 /* ---------- Gear Grid ---------- */
 .gear-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 1.15rem;
 }
 
@@ -697,13 +850,18 @@ section[id] {
 /* No padding/bg on [role="tabpanel"] directly (safe with hidden="until-found") */
 .tabpanels-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .tabpanels-stack > [role="tabpanel"] {
   grid-area: 1 / 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-inner {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--bg-card);
@@ -712,7 +870,10 @@ section[id] {
 
 /* ---------- Routing Diagram ---------- */
 .diagram-wrap {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 0.5rem;
 }
 
@@ -1435,15 +1596,70 @@ dialog::backdrop {
   .hero-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .site-nav {
+    gap: 1rem;
+    font-size: 0.84rem;
+  }
 }
 
-@media (max-width: 760px) {
-  .site-nav {
+@media (max-width: 860px) {
+  .site-nav,
+  .header-status {
     display: none;
   }
 
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .swipe-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
   .container {
     width: calc(100% - 1.5rem);
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(180deg, rgb(11 12 14 / 0.55) 0%, rgb(11 12 14 / 0.85) 50%, #0b0c0e 100%);
+  }
+
+  .hero-content {
+    padding-block: 3.25rem 3rem;
+  }
+
+  .eyebrow {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-chip {
+    flex: none;
+    min-height: 40px;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 0.72rem 0.78rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
   }
 
   .strip-row {
@@ -1460,5 +1676,85 @@ dialog::backdrop {
     grid-column: 2;
     font-size: 0.82rem;
     color: var(--text-muted);
+  }
+
+  .console-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+  }
+
+  .btn-play,
+  .console-control {
+    width: 100%;
+    max-width: none;
+  }
+
+  .step-btn {
+    height: 40px;
+  }
+
+  .macro-band {
+    min-height: 300px;
+  }
+
+  .macro-tags {
+    gap: 0.65rem 1rem;
+    font-size: 0.68rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-inner {
+    gap: 0.6rem;
+  }
+
+  .brand {
+    font-size: 0.84rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 1.1rem + 3vw, 2.4rem);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-metrics {
+    gap: 1.1rem;
+    margin-top: 2.5rem;
+  }
+
+  .gear-card {
+    padding: 1.2rem;
+  }
+
+  .panel-inner {
+    padding: 1.1rem;
+  }
+
+  dialog {
+    width: calc(100% - 1rem);
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .dialog-surface {
+    padding: 1.25rem;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
   }
 }

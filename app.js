@@ -1,185 +1,210 @@
 /* ============================================================
-   BEHRINGER LIVE // RIG 26 — Interactivity & Live Groove Engine
+   BEHRINGER LIVE // RIG 26 — Interactivity, i18n & Live Groove
    ============================================================ */
 
-const GEAR = [
+const GEAR_BASE = [
   {
     id: 'bcr32',
     index: '01',
     role: 'control',
-    roleLabel: 'Мозг / Секвенсор',
     model: 'BCR32',
-    short: 'Встроенный Zaquencer (4 дорожки × 32 шага), энкодеры с LED-кольцами, выходы MIDI и CV/Gate.',
-    summary: 'Современный наследник легендарного BCR2000 с заводской прошивкой ZAQ Audio Zaquencer. Работает как главный мозг всего DAWless-сетапа: секвенсит синты, хранит паттерны и даёт 32 бесконечных энкодера для мгновенного контроля фильтров, панорамы и посылов XR18.',
     tags: ['Zaquencer 4×32', 'MIDI + CV/Gate', '32 Encoders'],
-    tip: 'Переведи часть энкодеров на CC-управление посылами реверба и дилея в XR18 — сможешь делать плавные дубы и ямы одной рукой, пока другой переключаешь паттерны на RD-9.',
-    alt: 'Behringer Swing (если нужны клавиши и компактный секвенсор) или внешний секвенсор вроде RS-9 для ритм-триггеров.',
-    links: [{ label: 'BCR32 на behringer.com', url: 'https://www.behringer.com/en/products/0715-AAW' }],
+    links: [{ name: 'BCR32', url: 'https://www.behringer.com/en/products/0715-AAW' }],
   },
   {
     id: 'rd9',
     index: '02',
     role: 'rhythm',
-    roleLabel: 'Основная драм-машина',
     model: 'RD-9',
-    short: 'Легендарный 909-й панч, аналоговые акценты, лайв-секвенсор и 10 независимых выходов.',
-    summary: 'Железный фундамент для техно, электро и хауса. Аналоговая бочка пробивает любой клубный звук, а встроенный Wave Designer и аналоговый фильтр позволяют «раскачать» весь кит прямо во время перехода.',
     tags: ['TR-909 DNA', '10 Indiv Outs', 'Wave Designer'],
-    tip: 'Всегда выводи Kick Out отдельным кабелем на CH 01 микшера: так ты получишь чистый триггер для сайдчейна и сможешь резать низ у остальных барабанов без потери удара.',
-    alt: 'RD-8 (более мягкий, глубокий 808-й характер) или LM Drum для 8/12-битного сэмплерного саунда.',
     links: [
-      { label: 'RD-9 на behringer.com', url: 'https://www.behringer.com/en/products/0704-AAB' },
-      { label: 'LM Drum', url: 'https://www.behringer.com/en/products/0704-AAC' },
+      { name: 'RD-9', url: 'https://www.behringer.com/en/products/0704-AAB' },
+      { name: 'LM Drum', url: 'https://www.behringer.com/en/products/0704-AAC' },
     ],
   },
   {
     id: 'edge',
     index: '03',
     role: 'rhythm',
-    roleLabel: 'Перкуссия и грув',
     model: 'Edge',
-    short: 'Полумодульный перкуссионный синт в духе DFAM для злых металлических лупов и саб-пульсаций.',
-    summary: 'Секретное оружие против стерильной «квадратности». Два осциллятора, шум, аналоговый фильтр и 8-шаговый секвенсор с патч-панелью дают живой индустриальный грув, который хочется слушать по десять минут без изменений.',
     tags: ['DFAM Style', 'Semi-Modular', '8-Step Seq'],
-    tip: 'Синхронизируй Edge аналоговым кабелем с Sync Out RD-9, а на яме плавно уводи его в длинный hall-реверб — получается моментальный рэйв-атмосферный брейк.',
-    alt: 'Syncussion SY-1 для классических 70s/электро-томов и резкой аналоговой перкуссии.',
-    links: [{ label: 'Edge на behringer.com', url: 'https://www.behringer.com/en/products/0718-ABM' }],
+    links: [{ name: 'Edge', url: 'https://www.behringer.com/en/products/0718-ABM' }],
   },
   {
     id: 'spice',
     index: '04',
     role: 'rhythm',
-    roleLabel: 'Полиритмы и гипноз',
     model: 'Spice',
-    short: 'Полиритмический и сабгармонический синт в духе Subharmonicon для переплетающихся рисунков.',
-    summary: 'Четыре параллельных полиритмических генератора + сабгармоники строят сложные математические петли. В паре с прямой бочкой RD-9 это звучит дорого, гипнотически и практически не надоедает.',
     tags: ['Polyrhythms', 'Subharmonics', 'Patch Bay'],
-    tip: 'Отправляй Spice в стерео-дилей на 3/16 и срезай ему частоты ниже 120 Гц — он идеально заполнит середину вокруг баса TD-3-MO.',
-    alt: 'Crave (если хочется более предсказуемый, классический 16-шаговый арпеджио/бас голос).',
-    links: [{ label: 'Spice на behringer.com', url: 'https://www.behringer.com/en/products/0718-ACD' }],
+    links: [{ name: 'Spice', url: 'https://www.behringer.com/en/products/0718-ACD' }],
   },
   {
     id: 'td3mo',
     index: '05',
     role: 'bass',
-    roleLabel: 'Эйсид / бас-линия',
     model: 'TD-3-MO',
-    short: 'Мод-версия 303-го: саб-осциллятор, мощный драйв фильтра, расширенный accent и CV/Gate.',
-    summary: 'Когда нужен тот самый скользящий кислотный нерв. Версия MO («Modded Out») добавляет саб-слой, фильтр FM, мутацию паттернов и агрессивный перегруз, которого часто не хватает обычному 303-му.',
     tags: ['303 Modded', 'Sub Osc', 'Filter Drive'],
-    tip: 'Повесь на канал CH 06 мягкий сайдчейн от бочки RD-9 и не бойся открывать резонанс на 75–85% прямо перед дропом.',
-    alt: 'Behringer Grind — гибридный синт (движок Plaits + аналоговый ladder-фильтр), если вместо чистого эйсида нужен широкий саунд-дизайн.',
     links: [
-      { label: 'TD-3-MO на behringer.com', url: 'https://www.behringer.com/en/products/0718-ABX' },
-      { label: 'Grind', url: 'https://www.behringer.com/en/products/0718-ACI' },
+      { name: 'TD-3-MO', url: 'https://www.behringer.com/en/products/0718-ABX' },
+      { name: 'Grind', url: 'https://www.behringer.com/en/products/0718-ACI' },
     ],
   },
   {
     id: 'poly',
     index: '06',
     role: 'synth',
-    roleLabel: 'Аккорды и пэды',
     model: 'Pro-800 / DeepMind 12D',
-    short: 'Выбор между пробивным 8-голосным аналогом (Pro-800) и 12-голосным DeepMind 12D с топовыми FX.',
-    summary: 'Оба выпускаются в удобном десктоп-формате без лишних клавиш. Pro-800 берёт сырым аналоговым характером Prophet-600 для резких техно-стабов. DeepMind 12D даёт 12 голосов и встроенный процессор эффектов TC Electronic / Klark Teknik.',
     tags: ['8 / 12 Voices', 'Desktop Analog', 'Chords & Pads'],
-    tip: 'Используй BCR32 на MIDI Ch 1: сохрани пару пустых аккордовых пресетов и играй их с медленным открытием фильтра во время затянутых переходов.',
-    alt: 'Behringer Wave (8-голосный гибридный wavetable) — для ледяных, цифровых, неаналоговых фактур.',
     links: [
-      { label: 'Pro-800 на behringer.com', url: 'https://www.behringer.com/en/products/0718-ABF' },
-      { label: 'DeepMind 12D', url: 'https://www.behringer.com/en/products/0718-AAA' },
-      { label: 'Wave', url: 'https://www.behringer.com/en/products/0722-ABD' },
+      { name: 'Pro-800', url: 'https://www.behringer.com/en/products/0718-ABF' },
+      { name: 'DeepMind 12D', url: 'https://www.behringer.com/en/products/0718-AAA' },
+      { name: 'Wave', url: 'https://www.behringer.com/en/products/0722-ABD' },
     ],
   },
   {
     id: 'xr18',
     index: '07',
     role: 'control',
-    roleLabel: 'Микшер, FX и запись',
     model: 'X Air XR18',
-    short: '16 комбо-входов, встроенный DSP на каждом канале, сайдчейн от бочки и запись 18×18 по USB.',
-    summary: 'Компактный цифровой «мозг» аудиотракта. Заменяет аналоговый пульт, компрессоры и стойку педалей эффектов: все ревербы, дилеи, EQ и динамика сохраняются в сценах и мгновенно вызываются перед сетом.',
     tags: ['18×18 USB', 'Sidechain DSP', '4 FX Engines'],
-    tip: 'В клубе подключай iPad или ноутбук по Ethernet (или через свой 5 ГГц роутер), а встроенный 2.4 ГГц Wi-Fi держи выключенным.',
-    alt: 'FLOW 8 для сверхкомпактного рюкзачного сетапа или WING Rack (4U, 48 стерео-каналов, SD-запись) для фестивалей.',
     links: [
-      { label: 'X Air XR18 на behringer.com', url: 'https://www.behringer.com/en/products/0605-AAD' },
-      { label: 'FLOW 8', url: 'https://www.behringer.com/en/products/0603-AEW' },
-      { label: 'WING Rack', url: 'https://www.behringer.com/en/products/0604-AAE' },
+      { name: 'X Air XR18', url: 'https://www.behringer.com/en/products/0605-AAD' },
+      { name: 'FLOW 8', url: 'https://www.behringer.com/en/products/0603-AEW' },
+      { name: 'WING Rack', url: 'https://www.behringer.com/en/products/0604-AAE' },
     ],
   },
 ];
 
-/* ---------- Render Gear Cards ---------- */
+/* ---------- State ---------- */
+let currentLang = 'ru';
+let currentFilter = 'all';
+let activeDialogItemId = null;
+
+try {
+  const saved = localStorage.getItem('blive_lang');
+  if (saved === 'ru' || saved === 'en') currentLang = saved;
+} catch {
+  // Ignore storage restrictions
+}
+
+function dict() {
+  return window.I18N[currentLang] || window.I18N.ru;
+}
+
+/* ---------- Mobile Navigation ---------- */
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? dict().attrs.menuBtnClose : dict().attrs.menuBtnOpen);
+  mobileNav.hidden = !open;
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  setMenuOpen(!isOpen);
+});
+
+mobileNav.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenuOpen(false));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  if (e.target.closest('#mobileNav, #menuToggle')) return;
+  setMenuOpen(false);
+});
+
+/* ---------- Gear Grid & Dialog ---------- */
 const gearGrid = document.getElementById('gearGrid');
 const gearDialog = document.getElementById('gearDialog');
 
-function renderGear(filter = 'all') {
-  const items = filter === 'all' ? GEAR : GEAR.filter((g) => g.role === filter);
+function renderGear() {
+  const d = dict();
+  const items = currentFilter === 'all' ? GEAR_BASE : GEAR_BASE.filter((g) => g.role === currentFilter);
   gearGrid.innerHTML = '';
 
-  for (const item of items) {
+  for (const base of items) {
+    const loc = d.gear[base.id];
     const card = document.createElement('article');
     card.className = 'gear-card';
-    card.dataset.role = item.role;
+    card.dataset.role = base.role;
 
-    const primaryLinks = item.links || [];
     const cardLinksHtml =
-      primaryLinks.length === 1
-        ? `<a class="gear-ext-link" href="${primaryLinks[0].url}" target="_blank" rel="noopener noreferrer" aria-label="Официальная страница ${item.model} на behringer.com">behringer.com ↗</a>`
-        : primaryLinks
-            .slice(0, item.id === 'poly' ? 2 : 1)
+      base.links.length === 1
+        ? `<a class="gear-ext-link" href="${base.links[0].url}" target="_blank" rel="noopener noreferrer" aria-label="${base.model}${d.gearLinkSuffix}">behringer.com ↗</a>`
+        : base.links
+            .slice(0, base.id === 'poly' ? 2 : 1)
             .map(
               (l) =>
-                `<a class="gear-ext-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label.replace(' на behringer.com', '')} ↗</a>`
+                `<a class="gear-ext-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name} ↗</a>`
             )
             .join('');
 
     card.innerHTML = `
       <div class="gear-card-top">
-        <span class="gear-index">${item.index}</span>
-        <span class="gear-role-badge">${item.roleLabel}</span>
+        <span class="gear-index">${base.index}</span>
+        <span class="gear-role-badge">${loc.roleLabel}</span>
       </div>
-      <h3 class="gear-model">${item.model}</h3>
-      <p class="gear-desc">${item.short}</p>
+      <h3 class="gear-model">${base.model}</h3>
+      <p class="gear-desc">${loc.short}</p>
       <div class="gear-tags">
-        ${item.tags.map((t) => `<span class="gear-tag">${t}</span>`).join('')}
+        ${base.tags.map((t) => `<span class="gear-tag">${t}</span>`).join('')}
       </div>
       <div class="gear-card-foot">
-        <button type="button" class="gear-cta" aria-label="Открыть разбор ${item.model}">Разбор →</button>
+        <button type="button" class="gear-cta" aria-label="${d.text.cardReviewBtn.replace(' →', '')}: ${base.model}">${d.text.cardReviewBtn}</button>
         <div class="gear-ext-links">${cardLinksHtml}</div>
       </div>
     `;
 
-    card.querySelector('.gear-cta').addEventListener('click', () => openGearDialog(item));
+    card.querySelector('.gear-cta').addEventListener('click', () => openGearDialog(base));
     card.addEventListener('click', (e) => {
       if (e.target.closest('a, button')) return;
-      openGearDialog(item);
+      openGearDialog(base);
     });
     gearGrid.appendChild(card);
   }
 }
 
-function openGearDialog(item) {
-  document.getElementById('dialogRole').textContent = `${item.index} // ${item.roleLabel.toUpperCase()}`;
-  document.getElementById('dialogTitle').textContent = item.model;
-  document.getElementById('dialogSummary').textContent = item.summary;
-  document.getElementById('dialogTip').textContent = item.tip;
-  document.getElementById('dialogAlt').textContent = item.alt;
+function populateDialog(base) {
+  const d = dict();
+  const loc = d.gear[base.id];
 
-  const specsEl = document.getElementById('dialogSpecs');
-  specsEl.innerHTML = item.tags.map((t) => `<span class="gear-tag">${t}</span>`).join('');
+  document.getElementById('dialogRole').textContent = `${base.index} // ${loc.roleLabel.toUpperCase()}`;
+  document.getElementById('dialogTitle').textContent = base.model;
+  document.getElementById('dialogSummary').textContent = loc.summary;
+  document.getElementById('dialogTip').textContent = loc.tip;
+  document.getElementById('dialogAlt').textContent = loc.alt;
 
-  const linksEl = document.getElementById('dialogLinks');
-  linksEl.innerHTML = (item.links || [])
-    .map(
-      (link) =>
-        `<a class="btn btn-official" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`
-    )
+  document.getElementById('dialogSpecs').innerHTML = base.tags
+    .map((t) => `<span class="gear-tag">${t}</span>`)
     .join('');
 
+  document.getElementById('dialogLinks').innerHTML = base.links
+    .map(
+      (link, idx) =>
+        `<a class="btn btn-official" href="${link.url}" target="_blank" rel="noopener noreferrer">${idx === 0 ? link.name + d.gearLinkSuffix : link.name} ↗</a>`
+    )
+    .join('');
+}
+
+function openGearDialog(base) {
+  activeDialogItemId = base.id;
+  populateDialog(base);
   gearDialog.showModal();
 }
+
+gearDialog.addEventListener('close', () => {
+  activeDialogItemId = null;
+});
 
 // Fallback light-dismiss for browsers without <dialog closedby="any">
 if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -199,17 +224,15 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 // Filter chips
 document.querySelectorAll('.filter-chip').forEach((chip) => {
   chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
+    currentFilter = chip.dataset.filter;
     document.querySelectorAll('.filter-chip').forEach((c) => {
       const active = c === chip;
       c.classList.toggle('is-active', active);
       c.setAttribute('aria-pressed', String(active));
     });
-    renderGear(filter);
+    renderGear();
   });
 });
-
-renderGear('all');
 
 /* ---------- Accessible Tabs ---------- */
 function setupTabs(shell) {
@@ -344,6 +367,9 @@ const cutoffVal = document.getElementById('cutoffVal');
 const headerBpm = document.getElementById('headerBpm');
 const headerClockState = document.getElementById('headerClockState');
 const headerStatus = document.querySelector('.header-status');
+const mobileBpm = document.getElementById('mobileBpm');
+const mobileClockState = document.getElementById('mobileClockState');
+const mobileStatus = document.querySelector('.mobile-status');
 
 function ensureAudio() {
   if (!audioCtx) {
@@ -445,6 +471,7 @@ function triggerAcid(time, step) {
 }
 
 function buildSequencer() {
+  const word = dict().text.stepWord;
   seqGrid.innerHTML = '';
 
   TRACKS.forEach((track) => {
@@ -471,7 +498,7 @@ function buildSequencer() {
       btn.dataset.step = String(sIdx);
       if (sIdx % 4 === 0) btn.classList.add('is-beat-start');
       if (val) btn.classList.add('is-on');
-      btn.setAttribute('aria-label', `${track.label} шаг ${sIdx + 1}`);
+      btn.setAttribute('aria-label', `${track.label} ${word} ${sIdx + 1}`);
       btn.setAttribute('aria-pressed', String(Boolean(val)));
       btn.addEventListener('click', () => {
         track.steps[sIdx] = track.steps[sIdx] ? 0 : 1;
@@ -483,6 +510,14 @@ function buildSequencer() {
 
     seqGrid.appendChild(row);
   });
+}
+
+function syncTransportText() {
+  const t = dict().text;
+  playBtnLabel.textContent = isPlaying ? t.stopGroove : t.playGroove;
+  const clockLabel = isPlaying ? t.clockLock : t.clockReady;
+  headerClockState.textContent = clockLabel;
+  mobileClockState.textContent = clockLabel;
 }
 
 function highlightStep(step) {
@@ -522,9 +557,9 @@ function stopSequencer() {
   highlightStep(-1);
   playToggleBtn.classList.remove('is-playing');
   playToggleBtn.querySelector('.play-icon').textContent = '▶';
-  playBtnLabel.textContent = 'PLAY GROOVE';
   headerStatus.classList.remove('is-playing');
-  headerClockState.textContent = 'CLOCK READY';
+  mobileStatus.classList.remove('is-playing');
+  syncTransportText();
 }
 
 playToggleBtn.addEventListener('click', () => {
@@ -536,9 +571,9 @@ playToggleBtn.addEventListener('click', () => {
   isPlaying = true;
   playToggleBtn.classList.add('is-playing');
   playToggleBtn.querySelector('.play-icon').textContent = '■';
-  playBtnLabel.textContent = 'STOP GROOVE';
   headerStatus.classList.add('is-playing');
-  headerClockState.textContent = 'CLOCK LOCK';
+  mobileStatus.classList.add('is-playing');
+  syncTransportText();
   playStep();
   restartTimer();
 });
@@ -547,6 +582,7 @@ bpmRange.addEventListener('input', () => {
   bpm = Number(bpmRange.value);
   bpmVal.textContent = String(bpm);
   headerBpm.textContent = `${bpm} BPM`;
+  mobileBpm.textContent = `${bpm} BPM`;
   if (isPlaying) restartTimer();
 });
 
@@ -555,4 +591,64 @@ cutoffRange.addEventListener('input', () => {
   cutoffVal.textContent = `${acidCutoff} Hz`;
 });
 
+/* ---------- Language Switcher ---------- */
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'ru';
+  try {
+    localStorage.setItem('blive_lang', currentLang);
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  const d = dict();
+  document.documentElement.lang = currentLang;
+  document.title = d.metaTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', d.metaDesc);
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (d.text[key] !== undefined) el.textContent = d.text[key];
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (d.html[key] !== undefined) el.innerHTML = d.html[key];
+  });
+
+  document.getElementById('heroImg').alt = d.attrs.heroImgAlt;
+  document.getElementById('macroImg').alt = d.attrs.macroImgAlt;
+  document.getElementById('stageImg').alt = d.attrs.stageImgAlt;
+  document.getElementById('dialogCloseBtn').setAttribute('aria-label', d.attrs.dialogClose);
+  const menuOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-label', menuOpen ? d.attrs.menuBtnClose : d.attrs.menuBtnOpen);
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const active = btn.dataset.lang === currentLang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  renderGear();
+  if (activeDialogItemId) {
+    const activeItem = GEAR_BASE.find((g) => g.id === activeDialogItemId);
+    if (activeItem) populateDialog(activeItem);
+  }
+
+  syncTransportText();
+  // Refresh aria-labels on step buttons without resetting active playback
+  const word = d.text.stepWord;
+  seqGrid.querySelectorAll('.seq-row').forEach((row, rIdx) => {
+    const label = TRACKS[rIdx].label;
+    row.querySelectorAll('.step-btn').forEach((btn, sIdx) => {
+      btn.setAttribute('aria-label', `${label} ${word} ${sIdx + 1}`);
+    });
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
 buildSequencer();
+applyLanguage(currentLang);

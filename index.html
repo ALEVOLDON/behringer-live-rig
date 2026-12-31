@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BEHRINGER LIVE // RIG 26 — Монобрендовый сетап для электронных лайвов</title>
   <meta name="description" content="Концертный DAWless-сетап чисто из инструментов Behringer: BCR32, RD-9, Edge, Spice, TD-3-MO, Pro-800, DeepMind 12D и XR18. Схема коммутации, конфигурации и интерактивный грув-секвенсор.">
   <meta name="theme-color" content="#0b0c0e">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Перейти к содержимому</a>
 
   <!-- Top Navigation -->
   <header class="site-header" id="top">
@@ -25,21 +25,55 @@
         <span class="brand-text">B//LIVE <span class="mono-dim">26</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
-        <a href="#core">Ядро</a>
-        <a href="#routing">Коммутация</a>
-        <a href="#configs">Конфиги</a>
-        <a href="#groove">Превью</a>
-        <a href="#stage">Сцена</a>
+      <nav class="site-nav" aria-label="Navigation">
+        <a href="#core" data-i18n="navCore">Ядро</a>
+        <a href="#routing" data-i18n="navRouting">Коммутация</a>
+        <a href="#configs" data-i18n="navConfigs">Конфиги</a>
+        <a href="#groove" data-i18n="navGroove">Превью</a>
+        <a href="#stage" data-i18n="navStage">Сцена</a>
       </nav>
 
-      <div class="header-status" aria-live="polite">
-        <span class="status-led" aria-hidden="true"></span>
-        <span class="mono" id="headerBpm">132 BPM</span>
-        <span class="mono-sep" aria-hidden="true">·</span>
-        <span class="mono mono-dim" id="headerClockState">CLOCK READY</span>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="header-status" aria-live="polite">
+          <span class="status-led" aria-hidden="true"></span>
+          <span class="mono" id="headerBpm">132 BPM</span>
+          <span class="mono-sep" aria-hidden="true">·</span>
+          <span class="mono mono-dim" id="headerClockState">CLOCK READY</span>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Открыть меню"
+        >
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#core" data-i18n="navCore">Ядро</a>
+        <a href="#routing" data-i18n="navRouting">Коммутация</a>
+        <a href="#configs" data-i18n="navConfigs">Конфиги</a>
+        <a href="#groove" data-i18n="navGroove">Превью</a>
+        <a href="#stage" data-i18n="navStage">Сцена</a>
+        <div class="mobile-status mono">
+          <span class="status-led" aria-hidden="true"></span>
+          <span id="mobileBpm">132 BPM</span>
+          <span class="mono-sep" aria-hidden="true">·</span>
+          <span id="mobileClockState">CLOCK READY</span>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -50,6 +84,7 @@
           src="assets/hero-rig.jpg"
           alt="Тёмный аппаратный лайв-сетап с драм-машиной, аналоговыми синтезаторами и янтарной подсветкой энкодеров"
           class="hero-img"
+          id="heroImg"
           fetchpriority="high"
           width="1920"
           height="1080"
@@ -59,23 +94,23 @@
 
       <div class="container hero-content">
         <p class="eyebrow">
-          <span class="eyebrow-tag">EDITION 2026</span>
-          <span>100% BEHRINGER HARDWARE · DAWLESS</span>
+          <span class="eyebrow-tag" data-i18n="eyebrowTag">EDITION 2026</span>
+          <span data-i18n="eyebrowSub">100% BEHRINGER HARDWARE · DAWLESS</span>
         </p>
 
-        <h1 id="hero-title" class="hero-title">
+        <h1 id="hero-title" class="hero-title" data-i18n-html="heroTitle">
           Чистый Behringer.<br>
           <span class="accent-text">Живой танцпол.</span>
         </h1>
 
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="heroLead">
           Сценический риг без ноутбука: семь проверенных коробок, раздельный кик для сайдчейна,
           гипнотические полиритмы и один цифровой микшер вместо рэка педалей.
         </p>
 
         <div class="hero-actions">
           <a href="#core" class="btn btn-primary">
-            Разобрать ядро
+            <span data-i18n="heroCtaPrimary">Разобрать ядро</span>
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -84,25 +119,25 @@
             <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
               <path d="M6.5 4.5v11l9-5.5-9-5.5z"/>
             </svg>
-            Послушать характер
+            <span data-i18n="heroCtaGhost">Послушать характер</span>
           </a>
         </div>
 
-        <dl class="hero-metrics" aria-label="Ключевые параметры сетапа">
+        <dl class="hero-metrics" aria-label="Key metrics">
           <div class="metric">
-            <dt>Приборов в ядре</dt>
+            <dt data-i18n="m1Label">Приборов в ядре</dt>
             <dd class="mono">07</dd>
           </div>
           <div class="metric">
-            <dt>Отдельных выходов RD-9</dt>
+            <dt data-i18n="m2Label">Отдельных выходов RD-9</dt>
             <dd class="mono">10</dd>
           </div>
           <div class="metric">
-            <dt>Каналов / USB XR18</dt>
+            <dt data-i18n="m3Label">Каналов / USB XR18</dt>
             <dd class="mono">18×18</dd>
           </div>
           <div class="metric">
-            <dt>Дорожек Zaquencer</dt>
+            <dt data-i18n="m4Label">Дорожек Zaquencer</dt>
             <dd class="mono">4 × 32</dd>
           </div>
         </dl>
@@ -114,35 +149,34 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker mono">01 // АРХИТЕКТУРА РИГА</p>
-            <h2 id="core-title" class="section-title">Ядро клубного сетапа</h2>
+            <p class="section-kicker mono" data-i18n="coreKicker">01 // АРХИТЕКТУРА РИГА</p>
+            <h2 id="core-title" class="section-title" data-i18n="coreTitle">Ядро клубного сетапа</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="coreDesc">
             Никакого дублирования функций: каждый прибор держит свой частотный и ритмический этаж.
             Нажми на любую карточку — откроется разбор роли, входов и живых фишек.
           </p>
         </div>
 
         <!-- Category Filter -->
-        <div class="filter-bar reveal" role="group" aria-label="Фильтр по роли прибора">
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Все <span class="chip-count">7</span></button>
-          <button type="button" class="filter-chip" data-filter="rhythm" aria-pressed="false">Ритм и перкуссия <span class="chip-count">3</span></button>
-          <button type="button" class="filter-chip" data-filter="bass" aria-pressed="false">Бас / Acid <span class="chip-count">1</span></button>
-          <button type="button" class="filter-chip" data-filter="synth" aria-pressed="false">Аккорды и пэды <span class="chip-count">1</span></button>
-          <button type="button" class="filter-chip" data-filter="control" aria-pressed="false">Мозг и микшер <span class="chip-count">2</span></button>
+        <div class="filter-bar reveal" role="group" aria-label="Role filter">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">Все</span> <span class="chip-count">7</span></button>
+          <button type="button" class="filter-chip" data-filter="rhythm" aria-pressed="false"><span data-i18n="filterRhythm">Ритм и перкуссия</span> <span class="chip-count">3</span></button>
+          <button type="button" class="filter-chip" data-filter="bass" aria-pressed="false"><span data-i18n="filterBass">Бас / Acid</span> <span class="chip-count">1</span></button>
+          <button type="button" class="filter-chip" data-filter="synth" aria-pressed="false"><span data-i18n="filterSynth">Аккорды и пэды</span> <span class="chip-count">1</span></button>
+          <button type="button" class="filter-chip" data-filter="control" aria-pressed="false"><span data-i18n="filterControl">Мозг и микшер</span> <span class="chip-count">2</span></button>
         </div>
 
-        <div class="gear-grid" id="gearGrid">
-          <!-- Populated cleanly via JS + accessible static fallback structure if JS off -->
-        </div>
+        <div class="gear-grid" id="gearGrid"></div>
       </div>
     </section>
 
     <!-- Visual Break / Macro Strip -->
-    <section class="macro-band" aria-label="Эстетика живого патчинга">
+    <section class="macro-band" aria-label="Tactile workflow">
       <div class="macro-media">
         <img
           src="assets/macro-patch.jpg"
+          id="macroImg"
           alt="Макро-снимок чёрных аналоговых ручек, оранжевых патч-кордов и янтарных LED-колец"
           loading="lazy"
           width="1920"
@@ -151,8 +185,8 @@
         <div class="macro-overlay"></div>
       </div>
       <div class="container macro-content reveal">
-        <p class="section-kicker mono">ТАКТИЛЬНЫЙ ПРИНЦИП</p>
-        <blockquote class="macro-quote">
+        <p class="section-kicker mono" data-i18n="macroKicker">ТАКТИЛЬНЫЙ ПРИНЦИП</p>
+        <blockquote class="macro-quote" data-i18n="macroQuote">
           «Когда кик, бас и фильтр под пальцами одновременно — переходы перестают быть склейкой треков и становятся одной живой волной.»
         </blockquote>
         <div class="macro-tags mono">
@@ -168,23 +202,23 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker mono">02 // СИГНАЛЬНЫЙ ТРАКТ</p>
-            <h2 id="routing-title" class="section-title">Схема коммутации</h2>
+            <p class="section-kicker mono" data-i18n="routingKicker">02 // СИГНАЛЬНЫЙ ТРАКТ</p>
+            <h2 id="routing-title" class="section-title" data-i18n="routingTitle">Схема коммутации</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="routingDesc">
             Переключай слои, чтобы проследить путь клока, разделённых аудиоканалов и шины сайдчейна с отдельного выхода бочки RD-9.
           </p>
         </div>
 
         <div class="tabs-shell reveal" data-tabs="routing">
-          <div class="tablist" role="tablist" aria-label="Слои коммутации">
-            <button type="button" class="tab-btn" role="tab" id="tab-clock" aria-selected="true" tabindex="0" data-tab-target="panel-clock">
+          <div class="tablist" role="tablist" aria-label="Routing layers">
+            <button type="button" class="tab-btn" role="tab" id="tab-clock" aria-selected="true" tabindex="0" data-tab-target="panel-clock" data-i18n="tabClock">
               CLOCK / MIDI
             </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-audio" aria-selected="false" tabindex="-1" data-tab-target="panel-audio">
+            <button type="button" class="tab-btn" role="tab" id="tab-audio" aria-selected="false" tabindex="-1" data-tab-target="panel-audio" data-i18n="tabAudio">
               AUDIO → XR18
             </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-fx" aria-selected="false" tabindex="-1" data-tab-target="panel-fx">
+            <button type="button" class="tab-btn" role="tab" id="tab-fx" aria-selected="false" tabindex="-1" data-tab-target="panel-fx" data-i18n="tabFx">
               САЙДЧЕЙН &amp; FX
             </button>
           </div>
@@ -193,21 +227,19 @@
             <!-- Panel 1: MIDI / Clock -->
             <div role="tabpanel" id="panel-clock" aria-labelledby="tab-clock" tabindex="0">
               <div class="panel-inner routing-panel">
-                <div class="diagram-wrap" aria-label="Схема MIDI и аналоговой синхронизации">
+                <p class="swipe-hint mono" data-i18n="swipeDiagram">← Свайпай схему →</p>
+                <div class="diagram-wrap" aria-label="MIDI and analog sync diagram">
                   <svg class="routing-svg" viewBox="0 0 920 340" role="img" aria-labelledby="svg-clock-title">
-                    <title id="svg-clock-title">BCR32 раздаёт MIDI Clock и ноты на RD-9, Pro-800/DeepMind 12D, TD-3-MO и Spice</title>
-                    <!-- Lines -->
+                    <title id="svg-clock-title" data-i18n="svgClockTitle">BCR32 раздаёт MIDI Clock и ноты на RD-9, Pro-800/DeepMind 12D, TD-3-MO и Spice</title>
                     <path class="wire wire-accent" d="M210 170 H320 V72 H390"/>
                     <path class="wire wire-accent" d="M210 170 H320 V155 H390"/>
                     <path class="wire wire-accent" d="M210 170 H320 V235 H390"/>
                     <path class="wire wire-accent" d="M210 170 H320 V302 H390"/>
                     <path class="wire wire-green" d="M630 72 H700"/>
 
-                    <!-- Labels on wires -->
                     <text x="265" y="158" class="wire-label" text-anchor="middle">MIDI OUT</text>
                     <text x="665" y="60" class="wire-label wire-label-green" text-anchor="middle">SYNC</text>
 
-                    <!-- Nodes -->
                     <g class="node node-master">
                       <rect x="20" y="128" width="190" height="84" rx="10"/>
                       <text x="38" y="156" class="node-role">MASTER CLOCK</text>
@@ -252,18 +284,18 @@
                 <div class="routing-notes">
                   <div class="note-card">
                     <span class="mono note-num">01</span>
-                    <h3>Один источник темпа</h3>
-                    <p><strong>BCR32</strong> задаёт старт/стоп и BPM. Все остальные коробки слушаются внешнего клока — никаких плавающих переходов и ручного подгона.</p>
+                    <h3 data-i18n="note1Title">Один источник темпа</h3>
+                    <p data-i18n-html="note1Body"><strong>BCR32</strong> задаёт старт/стоп и BPM. Все остальные коробки слушаются внешнего клока — никаких плавающих переходов и ручного подгона.</p>
                   </div>
                   <div class="note-card">
                     <span class="mono note-num">02</span>
-                    <h3>Защита от MIDI-лагов</h3>
-                    <p>Если цепочка вырастет сверх 4–5 девайсов, ставьте активный MIDI Thru сплиттер вместо длинной гирлянды (daisy chain).</p>
+                    <h3 data-i18n="note2Title">Защита от MIDI-лагов</h3>
+                    <p data-i18n-html="note2Body">Если цепочка вырастет сверх 4–5 девайсов, ставьте активный MIDI Thru сплиттер вместо длинной гирлянды (daisy chain).</p>
                   </div>
                   <div class="note-card">
                     <span class="mono note-num">03</span>
-                    <h3>Аналоговый триггер на Edge</h3>
-                    <p>Синхронизация RD-9 → Edge через 3.5 мм Sync экономит MIDI-канал и даёт железно стабильный клок для индустриальных лупов.</p>
+                    <h3 data-i18n="note3Title">Аналоговый триггер на Edge</h3>
+                    <p data-i18n-html="note3Body">Синхронизация RD-9 → Edge через 3.5 мм Sync экономит MIDI-канал и даёт железно стабильный клок для индустриальных лупов.</p>
                   </div>
                 </div>
               </div>
@@ -272,54 +304,54 @@
             <!-- Panel 2: Audio -->
             <div role="tabpanel" id="panel-audio" aria-labelledby="tab-audio" hidden="until-found">
               <div class="panel-inner routing-panel">
-                <div class="channel-strip" aria-label="Карта каналов микшера X Air XR18">
+                <div class="channel-strip" aria-label="X Air XR18 channel map">
                   <div class="strip-row strip-header mono">
-                    <span>CH</span>
-                    <span>ИСТОЧНИК</span>
-                    <span>ФОРМАТ</span>
-                    <span>ЗАДАЧА НА ШИНЕ</span>
+                    <span data-i18n="stripHdrCh">CH</span>
+                    <span data-i18n="stripHdrSrc">ИСТОЧНИК</span>
+                    <span data-i18n="stripHdrFmt">ФОРМАТ</span>
+                    <span data-i18n="stripHdrRole">ЗАДАЧА НА ШИНЕ</span>
                   </div>
                   <div class="strip-row is-highlight">
                     <span class="mono ch-badge">01</span>
                     <strong>RD-9 — Kick Out</strong>
                     <span class="mono">MONO</span>
-                    <span>Плотность, HPF 30 Гц + ключ сайдчейна</span>
+                    <span data-i18n="strip1Role">Плотность, HPF 30 Гц + ключ сайдчейна</span>
                   </div>
                   <div class="strip-row">
                     <span class="mono ch-badge">02–03</span>
-                    <strong>RD-9 — Main Out (без кика)</strong>
+                    <strong data-i18n="strip2Src">RD-9 — Main Out (без кика)</strong>
                     <span class="mono">STEREO</span>
-                    <span>Клэп, снейр, хэты, томы + короткий room</span>
+                    <span data-i18n="strip2Role">Клэп, снейр, хэты, томы + короткий room</span>
                   </div>
                   <div class="strip-row">
                     <span class="mono ch-badge">04</span>
                     <strong>Edge</strong>
                     <span class="mono">MONO</span>
-                    <span>Индустриальный грув, сатурация и посыл в delay</span>
+                    <span data-i18n="strip3Role">Индустриальный грув, сатурация и посыл в delay</span>
                   </div>
                   <div class="strip-row">
                     <span class="mono ch-badge">05</span>
                     <strong>Spice</strong>
                     <span class="mono">MONO</span>
-                    <span>Полиритмы, срез саб-низа + широкий дилей</span>
+                    <span data-i18n="strip4Role">Полиритмы, срез саб-низа + широкий дилей</span>
                   </div>
                   <div class="strip-row">
                     <span class="mono ch-badge">06</span>
                     <strong>TD-3-MO / Grind</strong>
                     <span class="mono">MONO</span>
-                    <span>Линия баса / acid, мягкий duck от CH 01</span>
+                    <span data-i18n="strip5Role">Линия баса / acid, мягкий duck от CH 01</span>
                   </div>
                   <div class="strip-row">
                     <span class="mono ch-badge">07–08</span>
                     <strong>Pro-800 / DeepMind 12D</strong>
                     <span class="mono">STEREO</span>
-                    <span>Аккорды и пэды, сайдчейн + большой hall</span>
+                    <span data-i18n="strip6Role">Аккорды и пэды, сайдчейн + большой hall</span>
                   </div>
                   <div class="strip-row strip-spare">
                     <span class="mono ch-badge">09–16</span>
-                    <strong>Свободный запас</strong>
+                    <strong data-i18n="strip7Src">Свободный запас</strong>
                     <span class="mono">8× XLR/TRS</span>
-                    <span>Индивидуальные выходы RD-9, LM Drum или вокал</span>
+                    <span data-i18n="strip7Role">Индивидуальные выходы RD-9, LM Drum или вокал</span>
                   </div>
                 </div>
               </div>
@@ -330,8 +362,8 @@
               <div class="panel-inner fx-grid">
                 <article class="fx-card">
                   <p class="mono fx-tag">BUS 1 · DUCKING</p>
-                  <h3>Сайдчейн от CH 01</h3>
-                  <p>Отдельный кабель с <strong>Kick Out</strong> на RD-9 кормит вход Key компрессора XR18. Бас (TD-3-MO) и пэды (Pro-800/DeepMind) дышат ровно под каждую бочку — даже когда ты уводишь фейдер кика в тишину на яме.</p>
+                  <h3 data-i18n="fx1Title">Сайдчейн от CH 01</h3>
+                  <p data-i18n-html="fx1Body">Отдельный кабель с <strong>Kick Out</strong> на RD-9 кормит вход Key компрессора XR18. Бас (TD-3-MO) и пэды (Pro-800/DeepMind) дышат ровно под каждую бочку — даже когда ты уводишь фейдер кика в тишину на яме.</p>
                   <div class="fx-params mono">
                     <span>THR: -18 dB</span>
                     <span>RATIO: 4:1</span>
@@ -340,8 +372,8 @@
                 </article>
                 <article class="fx-card">
                   <p class="mono fx-tag">FX 1 · TRANSITION</p>
-                  <h3>Посыл в длинный Hall</h3>
-                  <p>Один поворот посыла на <strong>Edge / Spice / Pro-800</strong> превращает сухой луп в густое облако. Пока оно тает в пространстве, ты спокойно меняешь паттерны на RD-9 и TD-3-MO.</p>
+                  <h3 data-i18n="fx2Title">Посыл в длинный Hall</h3>
+                  <p data-i18n-html="fx2Body">Один поворот посыла на <strong>Edge / Spice / Pro-800</strong> превращает сухой луп в густое облако. Пока оно тает в пространстве, ты спокойно меняешь паттерны на RD-9 и TD-3-MO.</p>
                   <div class="fx-params mono">
                     <span>DECAY: 4.8 s</span>
                     <span>HPF: 280 Hz</span>
@@ -350,8 +382,8 @@
                 </article>
                 <article class="fx-card">
                   <p class="mono fx-tag">FX 2 · MOVEMENT</p>
-                  <h3>Ping-Pong / Tape Delay</h3>
-                  <p>Настроенный в ритм трека (например, 3/16 при 132 BPM = 341 мс) стерео-дилей растягивает короткие стабы и щелчки в широкое клубное пространство.</p>
+                  <h3 data-i18n="fx3Title">Ping-Pong / Tape Delay</h3>
+                  <p data-i18n-html="fx3Body">Настроенный в ритм трека (например, 3/16 при 132 BPM = 341 мс) стерео-дилей растягивает короткие стабы и щелчки в широкое клубное пространство.</p>
                   <div class="fx-params mono">
                     <span>132 BPM · 3/16</span>
                     <span>341 ms</span>
@@ -370,23 +402,23 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker mono">03 // МАСШТАБ СЕТАПА</p>
-            <h2 id="configs-title" class="section-title">Три сборки под твою сцену</h2>
+            <p class="section-kicker mono" data-i18n="cfgKicker">03 // МАСШТАБ СЕТАПА</p>
+            <h2 id="configs-title" class="section-title" data-i18n="cfgTitle">Три сборки под твою сцену</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="cfgDesc">
             От компактного рюкзачного джема до фестивального 4U-рэка с резервными SD-подложками.
           </p>
         </div>
 
         <div class="tabs-shell reveal" data-tabs="configs">
-          <div class="tablist" role="tablist" aria-label="Конфигурации сетапа">
-            <button type="button" class="tab-btn" role="tab" id="tab-cfg-backpack" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-backpack">
+          <div class="tablist" role="tablist" aria-label="Setup configurations">
+            <button type="button" class="tab-btn" role="tab" id="tab-cfg-backpack" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-backpack" data-i18n="tabCfgBackpack">
               01 // РЮКЗАК
             </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-cfg-club" aria-selected="true" tabindex="0" data-tab-target="panel-cfg-club">
+            <button type="button" class="tab-btn" role="tab" id="tab-cfg-club" aria-selected="true" tabindex="0" data-tab-target="panel-cfg-club" data-i18n="tabCfgClub">
               02 // КЛУБ (БАЗА)
             </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-cfg-fest" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-fest">
+            <button type="button" class="tab-btn" role="tab" id="tab-cfg-fest" aria-selected="false" tabindex="-1" data-tab-target="panel-cfg-fest" data-i18n="tabCfgFest">
               03 // ФЕСТИВАЛЬ
             </button>
           </div>
@@ -396,10 +428,10 @@
             <div role="tabpanel" id="panel-cfg-backpack" aria-labelledby="tab-cfg-backpack" hidden="until-found">
               <div class="panel-inner config-card">
                 <div class="config-main">
-                  <span class="config-badge mono">ПОРТАТИВНЫЙ · МИНИМУМ КОММУТАЦИИ</span>
-                  <h3>Рюкзачный DAWless</h3>
-                  <p>Влезает в ручную кладь и собирается на любом столе за пять минут. Физические 60 мм фейдеры на FLOW 8 — никакого планшета и роутера.</p>
-                  <ul class="config-list">
+                  <span class="config-badge mono" data-i18n="cfg1Badge">ПОРТАТИВНЫЙ · МИНИМУМ КОММУТАЦИИ</span>
+                  <h3 data-i18n="cfg1Title">Рюкзачный DAWless</h3>
+                  <p data-i18n="cfg1Desc">Влезает в ручную кладь и собирается на любом столе за пять минут. Физические 60 мм фейдеры на FLOW 8 — никакого планшета и роутера.</p>
+                  <ul class="config-list" data-i18n-html="cfg1List">
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAB" target="_blank" rel="noopener noreferrer"><strong>RD-9</strong></a> (или <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAI" target="_blank" rel="noopener noreferrer">RD-6</a> / <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAO" target="_blank" rel="noopener noreferrer">RD-8</a>) — ритм-основа</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> — индустриальная перкуссия</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ACI" target="_blank" rel="noopener noreferrer"><strong>Grind</strong></a> — универсальный бас / лид / текстуры</li>
@@ -408,10 +440,10 @@
                   </ul>
                 </div>
                 <div class="config-side">
-                  <div class="spec-kv"><span class="mono">СБОРКА</span><strong>~5 мин</strong></div>
-                  <div class="spec-kv"><span class="mono">УПРАВЛЕНИЕ</span><strong>100% руками</strong></div>
-                  <div class="spec-kv"><span class="mono">СЦЕНА</span><strong>Бар, стрим, афтерпати</strong></div>
-                  <p class="config-tip">Олдскул-опция: вместо FLOW 8 возьмите аналоговый <strong>Xenyx</strong> + <a class="gear-link" href="https://www.behringer.com/en/products/0828-AAG" target="_blank" rel="noopener noreferrer"><strong>FX2000</strong></a> на посыл (помните: у FX2000 нет MIDI Clock, дилеи лучше сохранить пресетами в мс).</p>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg1Kv1K">СБОРКА</span><strong data-i18n="cfg1Kv1V">~5 мин</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg1Kv2K">УПРАВЛЕНИЕ</span><strong data-i18n="cfg1Kv2V">100% руками</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg1Kv3K">СЦЕНА</span><strong data-i18n="cfg1Kv3V">Бар, стрим, афтерпати</strong></div>
+                  <p class="config-tip" data-i18n-html="cfg1Tip">Олдскул-опция: вместо FLOW 8 возьмите аналоговый <strong>Xenyx</strong> + <a class="gear-link" href="https://www.behringer.com/en/products/0828-AAG" target="_blank" rel="noopener noreferrer"><strong>FX2000</strong></a> на посыл (помните: у FX2000 нет MIDI Clock, дилеи лучше сохранить пресетами в мс).</p>
                 </div>
               </div>
             </div>
@@ -420,10 +452,10 @@
             <div role="tabpanel" id="panel-cfg-club" aria-labelledby="tab-cfg-club" tabindex="0">
               <div class="panel-inner config-card is-recommended">
                 <div class="config-main">
-                  <span class="config-badge mono">★ РЕКОМЕНДУЕМ · ЗОЛОТОЙ СТАНДАРТ</span>
-                  <h3>Клубный сетап</h3>
-                  <p>Идеальный баланс между плотностью звука, глубиной импровизации и удобством перевозки. Раздельный кик, живой сайдчейн и запись всего лайва по USB.</p>
-                  <ul class="config-list">
+                  <span class="config-badge mono" data-i18n="cfg2Badge">★ РЕКОМЕНДУЕМ · ЗОЛОТОЙ СТАНДАРТ</span>
+                  <h3 data-i18n="cfg2Title">Клубный сетап</h3>
+                  <p data-i18n="cfg2Desc">Идеальный баланс между плотностью звука, глубиной импровизации и удобством перевозки. Раздельный кик, живой сайдчейн и запись всего лайва по USB.</p>
+                  <ul class="config-list" data-i18n-html="cfg2List">
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0715-AAW" target="_blank" rel="noopener noreferrer"><strong>BCR32</strong></a> — мастер-секвенсор Zaquencer (4×32) и MIDI-контроль</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAB" target="_blank" rel="noopener noreferrer"><strong>RD-9</strong></a> — бочка на отдельный канал + остальной кит в стерео</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0718-ABM" target="_blank" rel="noopener noreferrer"><strong>Edge</strong></a> + <a class="gear-link" href="https://www.behringer.com/en/products/0718-ACD" target="_blank" rel="noopener noreferrer"><strong>Spice</strong></a> — полиритмы, перкуссия и гипноз</li>
@@ -433,10 +465,10 @@
                   </ul>
                 </div>
                 <div class="config-side">
-                  <div class="spec-kv"><span class="mono">СБОРКА</span><strong>~12 мин</strong></div>
-                  <div class="spec-kv"><span class="mono">УПРАВЛЕНИЕ</span><strong>BCR32 + iPad/Ethernet</strong></div>
-                  <div class="spec-kv"><span class="mono">СЦЕНА</span><strong>Клуб до 800–1000 чел</strong></div>
-                  <p class="config-tip">Подключайте планшет или ноутбук к <strong>XR18</strong> по проводу Ethernet (или через свой 5 ГГц роутер): клубный Wi-Fi на 2.4 ГГц в толпе гарантированно забивается.</p>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg2Kv1K">СБОРКА</span><strong data-i18n="cfg2Kv1V">~12 мин</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg2Kv2K">УПРАВЛЕНИЕ</span><strong data-i18n="cfg2Kv2V">BCR32 + iPad/Ethernet</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg2Kv3K">СЦЕНА</span><strong data-i18n="cfg2Kv3V">Клуб до 800–1000 чел</strong></div>
+                  <p class="config-tip" data-i18n-html="cfg2Tip">Подключайте планшет или ноутбук к <strong>XR18</strong> по проводу Ethernet (или через свой 5 ГГц роутер): клубный Wi-Fi на 2.4 ГГц в толпе гарантированно забивается.</p>
                 </div>
               </div>
             </div>
@@ -445,10 +477,10 @@
             <div role="tabpanel" id="panel-cfg-fest" aria-labelledby="tab-cfg-fest" hidden="until-found">
               <div class="panel-inner config-card">
                 <div class="config-main">
-                  <span class="config-badge mono">ТУРИНГ · 4U FLIGHT CASE</span>
-                  <h3>Фестивальный уровень</h3>
-                  <p>Мощный стерео-хаб на базе флагманского движка WING, сэмплерные ударные, таблично-волновые фактуры и аппаратное резервирование подложек на SD-картах.</p>
-                  <ul class="config-list">
+                  <span class="config-badge mono" data-i18n="cfg3Badge">ТУРИНГ · 4U FLIGHT CASE</span>
+                  <h3 data-i18n="cfg3Title">Фестивальный уровень</h3>
+                  <p data-i18n="cfg3Desc">Мощный стерео-хаб на базе флагманского движка WING, сэмплерные ударные, таблично-волновые фактуры и аппаратное резервирование подложек на SD-картах.</p>
+                  <ul class="config-list" data-i18n-html="cfg3List">
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0604-AAE" target="_blank" rel="noopener noreferrer"><strong>WING Rack</strong></a> — 48 стерео-каналов, 10.1" тачскрин, Premium FX, dual SD</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0715-AAW" target="_blank" rel="noopener noreferrer"><strong>BCR32</strong></a> — центральный контроллер и секвенсор</li>
                     <li><a class="gear-link" href="https://www.behringer.com/en/products/0704-AAB" target="_blank" rel="noopener noreferrer"><strong>RD-9</strong></a> + <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAC" target="_blank" rel="noopener noreferrer"><strong>LM Drum</strong></a> + <a class="gear-link" href="https://www.behringer.com/en/products/0704-AAR" target="_blank" rel="noopener noreferrer"><strong>RD-78</strong></a> — аналоговый 909, 8/12-бит сэмплы и CR-78</li>
@@ -458,10 +490,10 @@
                   </ul>
                 </div>
                 <div class="config-side">
-                  <div class="spec-kv"><span class="mono">КАНАЛОВ</span><strong>48 стерео</strong></div>
-                  <div class="spec-kv"><span class="mono">БЭКАП</span><strong>64-track SD (WING-LIVE)</strong></div>
-                  <div class="spec-kv"><span class="mono">СЦЕНА</span><strong>Фестиваль / крупная сцена</strong></div>
-                  <p class="config-tip">Разделите <strong>LM Drum</strong> и <strong>RD-9</strong> по частотам: 909 держит фундамент саб-низа, а 12-битный кранч LM Drum добавляет сэмплерную фактуру в середине.</p>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg3Kv1K">КАНАЛОВ</span><strong data-i18n="cfg3Kv1V">48 стерео</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg3Kv2K">БЭКАП</span><strong data-i18n="cfg3Kv2V">64-track SD (WING-LIVE)</strong></div>
+                  <div class="spec-kv"><span class="mono" data-i18n="cfg3Kv3K">СЦЕНА</span><strong data-i18n="cfg3Kv3V">Фестиваль / крупная сцена</strong></div>
+                  <p class="config-tip" data-i18n-html="cfg3Tip">Разделите <strong>LM Drum</strong> и <strong>RD-9</strong> по частотам: 909 держит фундамент саб-низа, а 12-битный кранч LM Drum добавляет сэмплерную фактуру в середине.</p>
                 </div>
               </div>
             </div>
@@ -475,10 +507,10 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker mono">04 // ЖИВАЯ ПЕСОЧНИЦА</p>
-            <h2 id="groove-title" class="section-title">Почувствуй грув сетапа</h2>
+            <p class="section-kicker mono" data-i18n="grooveKicker">04 // ЖИВАЯ ПЕСОЧНИЦА</p>
+            <h2 id="groove-title" class="section-title" data-i18n="grooveTitle">Почувствуй грув сетапа</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="grooveDesc">
             Лёгкая Web Audio эмуляция характера рига: жми Play, мьютируй дорожки и открывай фильтр TD-3-MO прямо в браузере.
           </p>
         </div>
@@ -501,9 +533,8 @@
             </div>
           </div>
 
-          <div class="seq-grid" id="seqGrid" aria-label="16-шаговый секвенсор превью">
-            <!-- Generated by app.js -->
-          </div>
+          <p class="swipe-hint mono" data-i18n="swipeSeq">← Свайпай сетку из 16 шагов →</p>
+          <div class="seq-grid" id="seqGrid" aria-label="16-step groove preview"></div>
         </div>
       </div>
     </section>
@@ -513,6 +544,7 @@
       <div class="stage-media" aria-hidden="true">
         <img
           src="assets/club-stage.jpg"
+          id="stageImg"
           alt="Вид со сцены электронного клуба на тёмный сетап синтезаторов в дымке и янтарных лучах"
           loading="lazy"
           width="1920"
@@ -522,25 +554,25 @@
       </div>
 
       <div class="container stage-content reveal">
-        <p class="section-kicker mono">05 // ЧЕСТНЫЙ ВЕРДИКТ</p>
-        <h2 id="stage-title" class="section-title">Предел монобренда — и как его обойти</h2>
+        <p class="section-kicker mono" data-i18n="stageKicker">05 // ЧЕСТНЫЙ ВЕРДИКТ</p>
+        <h2 id="stage-title" class="section-title" data-i18n="stageTitle">Предел монобренда — и как его обойти</h2>
 
         <div class="caveats-grid">
           <article class="caveat-card">
-            <h3>Нет своего Octatrack / Digitakt</h3>
-            <p>
+            <h3 data-i18n="cav1Title">Нет своего Octatrack / Digitakt</h3>
+            <p data-i18n-html="cav1Body">
               У Behringer мощные аналоговые барабаны, басы и полифоники, но полноценного лайв-сэмплера с таймстретчем и стем-лупингом нет даже в связке <strong>BCR32 + LM Drum</strong>.
             </p>
           </article>
           <article class="caveat-card">
-            <h3>Решение: FX-хвост как мост</h3>
-            <p>
+            <h3 data-i18n="cav2Title">Решение: FX-хвост как мост</h3>
+            <p data-i18n-html="cav2Body">
               На переходах отправляй <strong>Edge / Spice / Pro-800</strong> в длинный реверб или дилей на <strong>XR18 / WING Rack</strong>. Пока пространство держит зал, меняй паттерны на RD-9 и TD-3-MO.
             </p>
           </article>
           <article class="caveat-card">
-            <h3>Нюанс FX2000</h3>
-            <p>
+            <h3 data-i18n="cav3Title">Нюанс FX2000</h3>
+            <p data-i18n-html="cav3Body">
               Бюджетный <a class="gear-link" href="https://www.behringer.com/en/products/0828-AAG" target="_blank" rel="noopener noreferrer"><strong>Virtualizer 3D FX2000</strong></a> звучит широко, но <strong>не синкается по MIDI Clock</strong>. Для меняющихся BPM проще использовать встроенные DSP-эффекты XR18 или WING.
             </p>
           </article>
@@ -556,13 +588,13 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-text">B//LIVE <span class="mono-dim">26</span></span>
         </div>
-        <p class="footer-note">Концептуальный гид по концертному DAWless-сетапу из железа Behringer. Цены и наличие уточняйте у локальных дилеров.</p>
+        <p class="footer-note" data-i18n="footerNote">Концептуальный гид по концертному DAWless-сетапу из железа Behringer. Цены и наличие уточняйте у локальных дилеров.</p>
       </div>
       <div class="footer-links mono">
-        <a href="#core">Ядро</a>
-        <a href="#routing">Коммутация</a>
-        <a href="#configs">Конфиги</a>
-        <a href="#top">Наверх ↑</a>
+        <a href="#core" data-i18n="navCore">Ядро</a>
+        <a href="#routing" data-i18n="navRouting">Коммутация</a>
+        <a href="#configs" data-i18n="navConfigs">Конфиги</a>
+        <a href="#top" data-i18n="footerTop">Наверх ↑</a>
       </div>
     </div>
   </footer>
@@ -576,7 +608,7 @@
           <h2 id="dialogTitle" class="dialog-title">Model</h2>
         </div>
         <form method="dialog">
-          <button type="submit" class="icon-close" aria-label="Закрыть карточку">✕</button>
+          <button type="submit" class="icon-close" id="dialogCloseBtn" aria-label="Закрыть карточку">✕</button>
         </form>
       </div>
 
@@ -585,23 +617,24 @@
       <div class="dialog-specs" id="dialogSpecs"></div>
 
       <div class="dialog-tip">
-        <span class="mono dialog-tip-label">ЛАЙВ-ФИШКА</span>
+        <span class="mono dialog-tip-label" data-i18n="dialogTipLabel">ЛАЙВ-ФИШКА</span>
         <p id="dialogTip"></p>
       </div>
 
       <div class="dialog-alt">
-        <span class="mono dialog-tip-label">АЛЬТЕРНАТИВА</span>
+        <span class="mono dialog-tip-label" data-i18n="dialogAltLabel">АЛЬТЕРНАТИВА</span>
         <p id="dialogAlt"></p>
       </div>
 
-      <div class="dialog-links" id="dialogLinks" aria-label="Официальные страницы Behringer"></div>
+      <div class="dialog-links" id="dialogLinks" aria-label="Official Behringer pages"></div>
 
       <form method="dialog" class="dialog-actions">
-        <button type="submit" class="btn btn-primary" autofocus>Понятно</button>
+        <button type="submit" class="btn btn-primary" data-i18n="dialogDone" autofocus>Понятно</button>
       </form>
     </div>
   </dialog>
 
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
