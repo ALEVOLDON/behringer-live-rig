@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+const indexHtml = read('index.html');
+const stylesCss = read('styles.css');
+const i18nSource = read('i18n.js');
+const appSource = read('app.js');
+
+// Evaluate i18n.js in an isolated sandbox to inspect window.I18N
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+vm.runInContext(i18nSource, sandbox, { filename: 'i18n.js' });
+const I18N = sandbox.window.I18N;
+
+test('required project files and images exist', () => {
+  const required = [
+    'index.html',
+    'styles.css',
+    'i18n.js',
+    'app.js',
+    'AGENTS.md',
+    'README.md',
+    'LICENSE',
+    'assets/hero-rig.jpg',
+    'assets/macro-patch.jpg',
+    'assets/club-stage.jpg',
+  ];
+  for (const rel of required) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing required file: ${rel}`);
+  }
+});
+
+test('all local asset references in index.html exist', () => {
+  const matches = [...indexHtml.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+  for (const ref of matches) {
+    if (
+      ref.startsWith('http://') ||
+      ref.startsWith('https://') ||
+      ref.startsWith('#') ||
+      ref.startsWith('mailto:')
+    ) {
+      continue;
+    }
+    assert.ok(fs.existsSync(path.join(ROOT, ref)), `Broken local reference: ${ref}`);
+  }
+});
+
+test('I18N ru and en dictionaries have identical key structure', () => {
+  assert.ok(I18N?.ru && I18N?.en, 'I18N must define both ru and en');
+  for (const section of ['text', 'html', 'attrs']) {
+    const ruKeys = Object.keys(I18N.ru[section]).sort();
+    const enKeys = Object.keys(I18N.en[section]).sort();
+    assert.deepEqual(enKeys, ruKeys, `Key mismatch in I18N.${section}`);
+  }
+
+  const ruGear = Object.keys(I18N.ru.gear).sort();
+  const enGear = Object.keys(I18N.en.gear).sort();
+  assert.deepEqual(enGear, ruGear, 'Key mismatch in I18N.gear');
+
+  for (const id of ruGear) {
+    const ruFields = Object.keys(I18N.ru.gear[id]).sort();
+    const enFields = Object.keys(I18N.en.gear[id]).sort();
+    assert.deepEqual(enFields, ruFields, `Field mismatch in gear.${id}`);
+  }
+});
+
+test('every data-i18n and data-i18n-html key exists in ru and en', () => {
+  const textKeys = [...indexHtml.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
+  const htmlKeys = [...indexHtml.matchAll(/data-i18n-html="([^"]+)"/g)].map((m) => m[1]);
+
+  assert.ok(textKeys.length > 0, 'Expected data-i18n attributes in index.html');
+  assert.ok(htmlKeys.length > 0, 'Expected data-i18n-html attributes in index.html');
+
+  for (const key of textKeys) {
+    assert.ok(key in I18N.ru.text, `Missing ru.text.${key}`);
+    assert.ok(key in I18N.en.text, `Missing en.text.${key}`);
+  }
+  for (const key of htmlKeys) {
+    assert.ok(key in I18N.ru.html, `Missing ru.html.${key}`);
+    assert.ok(key in I18N.en.html, `Missing en.html.${key}`);
+  }
+});
+
+test('all GEAR_BASE ids in app.js exist in I18N gear dictionaries', () => {
+  const match = appSource.match(/const GEAR_BASE = \[([\s\S]*?)\n\];/);
+  assert.ok(match, 'Could not locate GEAR_BASE in app.js');
+  const ids = [...match[1].matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(ids.length, 7, `Expected 7 core gear items, got ${ids.length}`);
+  for (const id of ids) {
+    assert.ok(id in I18N.ru.gear, `Missing I18N.ru.gear.${id}`);
+    assert.ok(id in I18N.en.gear, `Missing I18N.en.gear.${id}`);
+  }
+});
+
+test('no legacy Behringer 404 URL formats remain', () => {
+  const legacyRegex =
+    /https:\/\/www\.behringer\.com\/(?:product\.html\?modelCode=|product\?modelCode=|brand\/behringer\/p\/)/;
+  for (const [name, content] of [
+    ['index.html', indexHtml],
+    ['i18n.js', i18nSource],
+    ['app.js', appSource],
+  ]) {
+    assert.doesNotMatch(content, legacyRegex, `Legacy Behringer URL found in ${name}`);
+  }
+});
+
+test('all Behringer product URLs use /en/products/ format', () => {
+  const urls = new Set();
+  for (const content of [indexHtml, i18nSource, appSource]) {
+    for (const m of content.matchAll(/https:\/\/www\.behringer\.com[^\s"'<>)]+/g)) {
+      urls.add(m[0]);
+    }
+  }
+  assert.ok(urls.size >= 20, `Expected at least 20 official Behringer URLs, got ${urls.size}`);
+  for (const url of urls) {
+    assert.match(
+      url,
+      /^https:\/\/www\.behringer\.com\/en\/products\/[0-9]{4}-[A-Z0-9]{3}$/,
+      `Unexpected Behringer URL format: ${url}`
+    );
+  }
+});
+
+test('four setup configs exist with matching tabs and panels', () => {
+  const expected = ['home', 'backpack', 'club', 'fest'];
+  for (const id of expected) {
+    assert.match(indexHtml, new RegExp(`id="tab-cfg-${id}"`), `Missing tab-cfg-${id}`);
+    assert.match(indexHtml, new RegExp(`id="panel-cfg-${id}"`), `Missing panel-cfg-${id}`);
+  }
+});
+
+test('accessibility and mobile overflow safeguards remain intact', () => {
+  const dialogTag = indexHtml.match(/<dialog id="gearDialog"[^>]*>/);
+  assert.ok(dialogTag, 'Missing <dialog id="gearDialog">');
+  assert.match(dialogTag[0], /closedby="any"/, 'Dialog must keep closedby="any"');
+  assert.doesNotMatch(dialogTag[0], /role="dialog"|aria-modal/, 'Native modal must not duplicate role/aria-modal');
+
+  assert.match(stylesCss, /grid-template-columns:\s*minmax\(0,\s*1fr\)/, 'Missing .tabpanels-stack minmax(0, 1fr) guard');
+  assert.match(stylesCss, /prefers-reduced-motion:\s*no-preference/, 'Missing reduced-motion guard');
+  assert.match(stylesCss, /overscroll-behavior:\s*contain/, 'Missing modal scroll containment');
+});
