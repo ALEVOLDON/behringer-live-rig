@@ -182,3 +182,9 @@ test('mobile viewport, touch scrolling, and touch-target safeguards exist', () =
   assert.match(stylesCss, /\.track-toggle\s*\{\s*min-height:\s*44px/);
   assert.match(stylesCss, /@media\s*\(max-width:\s*400px\)/);
 });
+
+test('back-to-top anchor is on body rather than sticky header', () => {
+  assert.match(indexHtml, /<body id="top">/);
+  assert.doesNotMatch(indexHtml, /<header[^>]*id="top"/);
+  assert.match(indexHtml, /href="#top"[^>]*data-i18n="footerTop"/);
+});
