@@ -202,3 +202,12 @@ test('About section links to GitHub repository and disclaimer', () => {
   assert.match(indexHtml, /href="https:\/\/github\.com\/ALEVOLDON\/behringer-live-rig"/);
   assert.match(indexHtml, /data-i18n="aboutDisclaimer"/);
 });
+
+test('3D gear carousel controls and slide-effect styles exist', () => {
+  assert.match(indexHtml, /id="carouselPrev"/);
+  assert.match(indexHtml, /id="carouselNext"/);
+  assert.match(indexHtml, /id="carouselDots"/);
+  assert.match(indexHtml, /id="carouselCounter"/);
+  assert.match(stylesCss, /scroll-snap-type:\s*x mandatory/);
+  assert.match(stylesCss, /@keyframes carousel-card-3d/);
+});

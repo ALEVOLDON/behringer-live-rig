@@ -31,7 +31,7 @@ Built with **zero frameworks and zero build steps**: pure HTML5, CSS3, vanilla E
 ## Features
 
 - **Full Bilingual UI (`RU / EN`):** Instant language switcher persisted in `localStorage` (`blive_lang`), translating navigation, hero, gear cards, modal detail sheets, routing SVG title, XR18 channel map, FX cards, all four setup tiers, sequencer labels, caveats, and SEO metadata.
-- **Core Club Rig Catalog (`7` units):** Role filters (`Rhythm & Perc`, `Bass / Acid`, `Chords & Pads`, `Brain & Mixer`), semantic `<article>` cards with direct official links, and native `<dialog closedby="any">` inspection sheets.
+- **Core Club Rig 3D Carousel (`7` units):** Horizontal scroll-snap carousel with native CSS scroll-driven 3D perspective/depth effects, arrow controls, slide counter (`01 / 07`), clickable dot indicators, mouse drag support, role filters, direct official links, and native `<dialog closedby="any">` inspection sheets.
 - **Interactive Signal Routing (`#routing`):** Three accessible tabs with `hidden="until-found"` support:
   - `CLOCK / MIDI` — horizontal SVG diagram on desktop/tablet (`> 760px`) and a crisp vertical HTML/CSS flow tree on mobile (`<= 760px`) from `BCR32` master clock to `RD-9`, `Edge`, `Pro-800` / `DeepMind 12D`, `TD-3-MO` / `Grind`, and `Spice`.
   - `AUDIO → XR18` — channel-by-channel mixer map with an isolated kick on `CH 01`.
@@ -72,7 +72,7 @@ node --check i18n.js
 node --check app.js
 node --check motion.js
 
-# 15 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, mobile & a11y guards)
+# 16 smoke tests (i18n parity, local assets, Behringer URL format, OG tags, carousel, mobile & a11y guards)
 node --test tests/smoke.test.mjs
 
 # Live check of all 22 official Behringer URLs (HTTP 200 + exact page title)

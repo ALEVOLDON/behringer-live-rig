@@ -126,8 +126,160 @@ document.addEventListener('click', (e) => {
 /* ---------- Gear Grid & Dialog ---------- */
 const gearGrid = document.getElementById('gearGrid');
 const gearDialog = document.getElementById('gearDialog');
+const carouselPrev = document.getElementById('carouselPrev');
+const carouselNext = document.getElementById('carouselNext');
+const carouselCounter = document.getElementById('carouselCounter');
+const carouselDots = document.getElementById('carouselDots');
+let activeSlideIndex = 0;
 
-function renderGear() {
+function formatSlideNum(n) {
+  return String(n).padStart(2, '0');
+}
+
+function getCarouselCards() {
+  return Array.from(gearGrid.querySelectorAll('.gear-card'));
+}
+
+function scrollToSlide(index, smooth = true) {
+  const cards = getCarouselCards();
+  if (!cards.length) return;
+  const clamped = Math.max(0, Math.min(cards.length - 1, index));
+  const card = cards[clamped];
+  const targetLeft = card.offsetLeft - (gearGrid.clientWidth - card.offsetWidth) / 2;
+  gearGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth ? 'smooth' : 'auto' });
+  activeSlideIndex = clamped;
+  updateCarouselUI();
+}
+
+function updateCarouselUI() {
+  const cards = getCarouselCards();
+  const total = cards.length;
+  cards.forEach((c, idx) => c.classList.toggle('is-active', idx === activeSlideIndex));
+
+  if (carouselCounter) {
+    carouselCounter.textContent = `${formatSlideNum(activeSlideIndex + 1)} / ${formatSlideNum(total)}`;
+  }
+  if (carouselPrev) carouselPrev.disabled = activeSlideIndex <= 0;
+  if (carouselNext) carouselNext.disabled = activeSlideIndex >= total - 1;
+
+  if (carouselDots) {
+    carouselDots.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+      const active = idx === activeSlideIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+}
+
+function buildCarouselDots(count) {
+  if (!carouselDots) return;
+  carouselDots.innerHTML = '';
+  for (let i = 0; i < count; i += 1) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot';
+    dot.setAttribute('aria-label', `${formatSlideNum(i + 1)} / ${formatSlideNum(count)}`);
+    dot.addEventListener('click', () => scrollToSlide(i));
+    carouselDots.appendChild(dot);
+  }
+}
+
+function syncActiveFromScroll() {
+  const cards = getCarouselCards();
+  if (!cards.length) return;
+  const center = gearGrid.scrollLeft + gearGrid.clientWidth / 2;
+  let closestIdx = 0;
+  let closestDist = Infinity;
+  cards.forEach((card, idx) => {
+    const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+    const dist = Math.abs(cardCenter - center);
+    if (dist < closestDist) {
+      closestDist = dist;
+      closestIdx = idx;
+    }
+  });
+  if (closestIdx !== activeSlideIndex) {
+    activeSlideIndex = closestIdx;
+    updateCarouselUI();
+  }
+}
+
+function applyCarouselFallbackEffects() {
+  if (
+    CSS.supports('(animation-timeline: view()) and (animation-range: entry)') ||
+    !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ) {
+    return;
+  }
+  const cards = getCarouselCards();
+  const rect = gearGrid.getBoundingClientRect();
+  const center = rect.left + rect.width / 2;
+  cards.forEach((card) => {
+    if (card.classList.contains('is-tilting')) return;
+    const cRect = card.getBoundingClientRect();
+    const norm = Math.max(-1, Math.min(1, (cRect.left + cRect.width / 2 - center) / (rect.width * 0.55)));
+    const scale = 1 - Math.abs(norm) * 0.12;
+    const opacity = 1 - Math.abs(norm) * 0.5;
+    const rotY = norm * -14;
+    card.style.opacity = opacity.toFixed(2);
+    card.style.transform = `perspective(1000px) scale(${scale.toFixed(3)}) rotateY(${rotY.toFixed(2)}deg)`;
+  });
+}
+
+let carouselRaf = null;
+gearGrid.addEventListener(
+  'scroll',
+  () => {
+    if (carouselRaf) return;
+    carouselRaf = requestAnimationFrame(() => {
+      carouselRaf = null;
+      syncActiveFromScroll();
+      applyCarouselFallbackEffects();
+    });
+  },
+  { passive: true }
+);
+
+if (carouselPrev) {
+  carouselPrev.addEventListener('click', () => scrollToSlide(activeSlideIndex - 1));
+}
+if (carouselNext) {
+  carouselNext.addEventListener('click', () => scrollToSlide(activeSlideIndex + 1));
+}
+
+// Desktop pointer drag support for carousel track
+let isDraggingTrack = false;
+let dragStartX = 0;
+let dragStartScroll = 0;
+let dragMoved = false;
+
+gearGrid.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.target.closest('a, button')) return;
+  isDraggingTrack = true;
+  dragMoved = false;
+  dragStartX = e.clientX;
+  dragStartScroll = gearGrid.scrollLeft;
+  gearGrid.classList.add('is-dragging');
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (!isDraggingTrack) return;
+  const dx = e.clientX - dragStartX;
+  if (Math.abs(dx) > 6) dragMoved = true;
+  gearGrid.scrollLeft = dragStartScroll - dx;
+});
+
+window.addEventListener('pointerup', () => {
+  if (!isDraggingTrack) return;
+  isDraggingTrack = false;
+  gearGrid.classList.remove('is-dragging');
+  if (dragMoved) {
+    syncActiveFromScroll();
+    scrollToSlide(activeSlideIndex);
+  }
+});
+
+function renderGear(resetScroll = false) {
   const d = dict();
   const items = currentFilter === 'all' ? GEAR_BASE : GEAR_BASE.filter((g) => g.role === currentFilter);
   gearGrid.innerHTML = '';
@@ -136,7 +288,7 @@ function renderGear() {
     const loc = d.gear[base.id];
     const card = document.createElement('article');
     const isHub = base.id === 'xr18';
-    card.className = isHub ? 'gear-card gear-card--wide' : 'gear-card';
+    card.className = isHub ? 'gear-card gear-card--hub' : 'gear-card';
     card.dataset.role = base.role;
 
     const cardLinksHtml =
@@ -150,27 +302,7 @@ function renderGear() {
             )
             .join('');
 
-    card.innerHTML = isHub
-      ? `
-      <div class="gear-hub-main">
-        <div class="gear-card-top">
-          <span class="gear-index">${base.index}</span>
-          <span class="gear-role-badge">${loc.roleLabel}</span>
-        </div>
-        <h3 class="gear-model">${base.model}</h3>
-        <p class="gear-desc">${loc.short}</p>
-      </div>
-      <div class="gear-hub-side">
-        <div class="gear-tags">
-          ${base.tags.map((t) => `<span class="gear-tag">${t}</span>`).join('')}
-        </div>
-        <div class="gear-card-foot">
-          <button type="button" class="gear-cta" aria-label="${d.text.cardReviewBtn.replace(' →', '')}: ${base.model}">${d.text.cardReviewBtn}</button>
-          <div class="gear-ext-links">${cardLinksHtml}</div>
-        </div>
-      </div>
-    `
-      : `
+    card.innerHTML = `
       <div class="gear-card-top">
         <span class="gear-index">${base.index}</span>
         <span class="gear-role-badge">${loc.roleLabel}</span>
@@ -188,11 +320,19 @@ function renderGear() {
 
     card.querySelector('.gear-cta').addEventListener('click', () => openGearDialog(base));
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
+      if (dragMoved || e.target.closest('a, button')) return;
       openGearDialog(base);
     });
     gearGrid.appendChild(card);
   }
+
+  buildCarouselDots(items.length);
+  if (resetScroll || activeSlideIndex >= items.length) {
+    activeSlideIndex = 0;
+    gearGrid.scrollTo({ left: 0, behavior: 'auto' });
+  }
+  updateCarouselUI();
+  requestAnimationFrame(applyCarouselFallbackEffects);
 }
 
 function populateDialog(base) {
@@ -251,7 +391,7 @@ document.querySelectorAll('.filter-chip').forEach((chip) => {
       c.classList.toggle('is-active', active);
       c.setAttribute('aria-pressed', String(active));
     });
-    renderGear();
+    renderGear(true);
   });
 });
 
