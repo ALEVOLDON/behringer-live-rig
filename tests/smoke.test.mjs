@@ -51,7 +51,8 @@ test('all local asset references in index.html exist', () => {
     ) {
       continue;
     }
-    assert.ok(fs.existsSync(path.join(ROOT, ref)), `Broken local reference: ${ref}`);
+    const cleanRef = ref.split('?')[0].split('#')[0];
+    assert.ok(fs.existsSync(path.join(ROOT, cleanRef)), `Broken local reference: ${ref}`);
   }
 });
 
@@ -159,7 +160,7 @@ test('Open Graph and Twitter Card preview tags are configured', () => {
 });
 
 test('lightweight 3D motion script is linked in index.html', () => {
-  assert.match(indexHtml, /<script src="motion\.js" defer><\/script>/);
+  assert.match(indexHtml, /<script src="motion\.js(?:\?[^"]*)?" defer><\/script>/);
   assert.match(stylesCss, /\.hero-3d-canvas/);
 });
 
