@@ -1,0 +1,25 @@
+{
+  "project-memory-loader": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./hooks/session-context.ps1",
+        "timeout": 10
+      }
+    ]
+  },
+  "js-syntax-guard": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./hooks/post-edit-check.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
